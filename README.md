@@ -1,0 +1,73 @@
+# Solar–hydrogen microgrid sizing
+
+How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply an islanded load over a repeating day? This independent educational model uses linear programming and **synthetic data** to explore that question.
+
+**Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the thesis below. Do not use this model alone for design, safety, investment, or operational decisions.
+
+## Run
+
+Python 3.10+ and SciPy's bundled HiGHS solver are required. From this folder:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python example.py
+python -m pytest -q
+```
+
+`example.py` prints optimal capacities and the hourly schedule. Modify its synthetic inputs to explore other cases. `model.solve` also accepts an `Inputs` object directly. Failures and infeasible problems raise exceptions instead of returning a fabricated result.
+
+## GAMS comparison
+
+The separately written [GAMS model](gams/solar_hydrogen.gms) uses the same fixed 24-hour synthetic profiles, coefficients, and cyclic storage condition as `example.py`. On the tested Mac, run from the project root:
+
+```sh
+/Library/Frameworks/GAMS.framework/Versions/55/Resources/gams gams/solar_hydrogen.gms lo=2 o=gams_result.lst --out=gams_result.csv
+python compare_gams.py gams_result.csv
+```
+
+The model requests one solver thread and writes a CSV only after a normal, optimal solve. GAMS 55.1.0 used CPLEX 22.2.0.1 for the recorded run. **That CPLEX run reported a demo license and no commercial use**; check your own GAMS and solver license before use. GAMS and CPLEX are separately installed proprietary software, not included or licensed by this project.
+
+The Python comparison checks the GAMS dispatch against the Python formulation's balances, capacity limits, nonnegativity and objective, then compares the two optimal objectives. It also independently minimizes and maximizes each capacity with the objective within 1e-7 cost units of the Python optimum; it reports numerical uniqueness if the resulting range is narrower than 1e-4. This is a tolerance-based check, not a mathematical proof of uniqueness. In the verified synthetic run, all four capacities passed that check and agreed between solvers. Agreement checks the implementation, not real-world performance.
+
+## Model and units
+
+The LP chooses PV, electrolyzer and fuel-cell capacities in kW, tank capacity in kg, and each interval's dispatch and end-of-interval hydrogen inventory. It minimizes capacity cost per modeled cycle: power-capacity coefficients have units of currency/(kW·cycle), and the tank coefficient has units of currency/(kg·cycle). For a daily cycle, these should be daily-equivalent capacity costs in a consistent currency; the example values are arbitrary and not market estimates. Any capital recovery or fixed costs must already be included in the coefficients: the model does not calculate financing, discounting, replacements or operating costs. No external power or hydrogen is available.
+
+For interval `t`, duration `dt` in hours:
+
+```text
+PV_used[t] + fuel_cell[t] = load[t] + electrolyzer[t]       (kW)
+H2_end[t] = H2_end[t-1] + dt * (electrolyzer[t]/50
+                                  - fuel_cell[t]/18)        (kg)
+PV_used[t] <= PV_capacity * solar_factor[t]                 (kW)
+electrolyzer[t] <= electrolyzer_capacity                   (kW)
+fuel_cell[t] <= fuel_cell_capacity                         (kW)
+H2_end[t] <= tank_capacity                                 (kg)
+```
+
+The example assumes 50 kWh electricity per kg of hydrogen produced and 18 kWh electricity per kg consumed; both are adjustable constant conversion coefficients, not sourced equipment specifications. Dispatch is constant within each interval. All variables are nonnegative. The inventory immediately before the first interval equals the inventory at the end of the last, preventing free net hydrogen imports. Unused available PV may be curtailed. The same day repeats indefinitely; initial inventory is chosen by the optimizer and its one-time procurement is not costed.
+
+This simplified continuous model has perfect foresight, no grid, battery, demand shortfall, hydrogen demand, leakage, compression, startup effects, ramping, degradation, temperature effects or integer unit sizes. It allows simultaneous electrolysis and fuel-cell operation; no discrete operating-mode constraint is imposed. The cyclic condition does not establish feasibility over other days or seasonal weather. Feasibility and cost are sensitive to assumed profiles and coefficients. The implementation uses dense matrices and is intended for small teaching examples, not full-year simulations.
+
+## Credits and reference audit
+
+Topical inspiration: Dylan Jones, University of North Florida, 2026, [*Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm*](https://digitalcommons.unf.edu/etd/1402/). Thank you to the author for the research inspiration. The university record identifies the thesis as in copyright. This project does not reproduce its text, data, figures, code, methodology, or results: it independently formulates a single-objective LP rather than the thesis's hybrid genetic algorithm.
+
+Project attribution: [Rajat Kumar (ORCID)](https://orcid.org/0009-0009-8115-8099).
+
+| Material | Origin and reuse |
+|---|---|
+| Thesis | Linked for topic and bibliographic attribution only; copyright remains with its rights holder. |
+| Model, example and tests | Independently written for this project; all example numbers are synthetic assumptions. |
+| Python, NumPy, SciPy, pytest and HiGHS | External software under their respective licenses; installed separately, not included here. See their distribution metadata for license details. |
+| GAMS and CPLEX | Separately installed proprietary modeling and solver software; their own license terms apply. |
+
+### Software contributions
+
+Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementation and HiGHS LP solves; pytest 9.0.3 ran the tests. GAMS 55.1.0 expressed the alternative model and CPLEX 22.2.0.1 solved it. GitHub Copilot assisted with code and documentation development. These acknowledgments describe software use, not third-party authorship of the project or a transfer of third-party rights.
+
+## License
+
+The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked thesis and separately installed third-party software retain their own rights and licenses.

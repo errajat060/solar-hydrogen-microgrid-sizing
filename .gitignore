@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+gams_result.csv
+gams_result.lst
+*.log
