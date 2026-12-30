@@ -64,7 +64,7 @@ def build(s):
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{s["title"]}</title><meta name="description" content="{s["lead"]}">
 <script src="https://cdn.plot.ly/plotly-3.0.1.min.js" charset="utf-8"></script><style>{CSS}</style></head><body><div id="bar"></div><main>
-<h1>{s["title"]}</h1><p>{s["lead"]}</p><p><small>By Rajat Kumar, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.</small></p>
+<h1>{s["title"]}</h1><p>{s["lead"]}</p><p><small>By <a href="https://github.com/errajat060">Rajat Kumar</a>, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.</small></p>
 <details><summary>Guess first: {s["guess"][0]}</summary><p>{s["guess"][1]}</p></details>
 {ch}<section><h2>Try it yourself</h2><p>{s["tool"]["t"]}</p>{sl}<p id="ans" aria-live="polite"></p><div class="fig" id="ct" role="img" aria-label="Chart of your slider choice. {s["tool"]["y"]}."></div></section>
 <section><h2>All results in 3D</h2><p>This surface shows all slider settings at once. You can drag it around. The orange point is your current setting.</p><div id="c3" role="group" aria-label="3D chart of all slider combinations" style="height:520px"></div><button id="t3" type="button">Turn once</button></section>
