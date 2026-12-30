@@ -9,8 +9,11 @@ details{border-left:4px solid #d9730d;padding:4px 0 4px 16px;margin:24px 0}summa
 label{display:block;margin:0 0 18px;max-width:520px}output{float:right;font-weight:bold}input{width:100%;accent-color:#1f5fa8}#ans{font-size:22px;border-left:4px solid #d9730d;padding-left:14px}
 .wide{overflow-x:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #dde4ec}small{color:#52606d}
 button{min-height:44px}
+.ref{border-left:3px solid #1f5fa8;padding:.2rem 0 .2rem .9rem;margin:1rem 0}
+@media (prefers-reduced-motion:no-preference){.js .ref{opacity:0;transform:translateX(-24px);transition:opacity .7s,transform .7s}.js .ref.on{opacity:1;transform:none}}
 '''
-JS = '''const C=['#1f5fa8','#d9730d','#2e8b57','#7a7a7a'],still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i),cfg={responsive:true,displayModeBar:false};
+JS = '''document.documentElement.classList.add('js');const refs=new IntersectionObserver(e=>e.forEach(q=>{if(q.isIntersecting)q.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.ref').forEach((q,i)=>{q.style.transitionDelay=(i%4)*.12+'s';refs.observe(q)});
+const C=['#1f5fa8','#d9730d','#2e8b57','#7a7a7a'],still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i),cfg={responsive:true,displayModeBar:false};
 const lay=(c,extra)=>Object.assign({height:400,margin:{l:64,r:12,t:34,b:56},font:{family:'Arial',size:14},legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},barmode:'group',hovermode:'x unified',xaxis:{title:{text:c.x},range:c.xr,type:c.bar?'category':'linear',automargin:true,...(c.bar?{tickangle:0}:{})},yaxis:{title:{text:c.y},range:c.yr,type:c.log?'log':'linear',...(c.log?{dtick:1}:{})}},extra||{});
 // narrow screens: bar labels on several lines, and the 3D camera further away so that the axis names stay visible
 const wrap=v=>innerWidth>760?v:v.replace(/(.{1,9})(\\s|$)/g,'$1<br>').replace(/<br>$/,''),far=()=>Math.min(2.2,Math.max(1,620/$('c3').clientWidth));
@@ -43,6 +46,7 @@ def build(s):
     sl = ''.join(f'<label>{q["name"]} <output id="o{n}"></output><input id="s{n}" type="range" min="0" max="{len(q["v"]) - 1}" step="1" value="{q["start"]}"></label>' for n, q in enumerate(s['tool']['s']))
     link = lambda t: f'<a href="{t[1]}">{t[0]}</a>' if isinstance(t, tuple) else t
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{link(c)}</td></tr>' for a, b, c in s['inputs'])
+    refs = ''.join(f'<div class="ref"><b>{a}</b><br><a href="{u}">{w}</a><br><small>{d}</small></div>' for a, w, d, u in s['refs'])
     data = json.dumps({k: s[k] for k in ('chapters', 'tool')}, separators=(',', ':'), ensure_ascii=False)
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{s["title"]}</title><meta name="description" content="{s["lead"]}">
@@ -52,6 +56,7 @@ def build(s):
 {ch}<section><h2>Try it yourself</h2><p>{s["tool"]["t"]}</p>{sl}<p id="ans" aria-live="polite"></p><div class="fig" id="ct" role="img" aria-label="Chart of your slider choice. {s["tool"]["y"]}."></div></section>
 <section><h2>All results in 3D</h2><p>This surface shows all slider settings at once. You can drag it around. The orange point is your current setting.</p><div id="c3" role="group" aria-label="3D chart of all slider combinations" style="height:520px"></div><button id="t3" type="button">Turn once</button></section>
 <section><h2>Input values and where they come from</h2><div class="wide"><table><tr><th>Input</th><th>Value</th><th>Source</th></tr>{rows}</table></div></section>
+<section><h2>Whose work inspired this</h2><p>{s["thanks"]}</p>{refs}</section>
 <section><h2>What the model leaves out</h2><p>{s["limits"]}</p><p>I made this on my own, outside my courses. Nobody has peer reviewed it and it is not a university publication, so please do not use it for design or investment decisions.</p>
 <p><a href="https://github.com/errajat060/{s["repo"]}">Code and references</a> · <a href="https://github.com/errajat060/energy-modelling-projects">Portfolio</a> · <a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a> · <a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p><small>Text, figures and code: MIT licence.</small></section>
 </main><script>const S={data};

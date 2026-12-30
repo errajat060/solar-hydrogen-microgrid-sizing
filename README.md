@@ -21,6 +21,10 @@ How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply
 
 **Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the thesis below. Do not use this model alone for design, safety, investment, or operational decisions.
 
+![Animated chart: solar power, electrolyzer, fuel cell and hydrogen tank over one day](figures/animation.gif)
+
+*`python animate.py` draws this figure from the model. It needs Matplotlib.*
+
 ## New to the topic? Start here
 
 An island grid with only solar power has no electricity at night. Hydrogen can carry energy from day to night: an electrolyzer makes it, a tank stores it and a fuel cell turns it back into electricity. This model finds the cheapest sizes of all four parts.
