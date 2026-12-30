@@ -7,7 +7,9 @@ h1{font-size:clamp(29px,5vw,46px);line-height:1.14;margin:0 0 14px;color:#1f5fa8
 #bar{position:fixed;top:0;left:0;height:4px;width:100%;background:#d9730d;transform-origin:0 0;transform:scaleX(0)}section{padding:44px 0 0}.fig{min-height:400px}
 details{border-left:4px solid #d9730d;padding:4px 0 4px 16px;margin:24px 0}summary{cursor:pointer;font-weight:bold}button{font:inherit;font-size:15px;color:#1f5fa8;background:none;border:1px solid #9db8d9;border-radius:5px;padding:5px 12px;cursor:pointer}button:hover{background:#f1f5fa}
 label{display:block;margin:0 0 18px;max-width:520px}output{float:right;font-weight:bold}input{width:100%;accent-color:#1f5fa8}#ans{font-size:22px;border-left:4px solid #d9730d;padding-left:14px}
-.wide{overflow-x:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #dde4ec}small{color:#52606d}'''
+.wide{overflow-x:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #dde4ec}small{color:#52606d}
+button{min-height:44px}
+'''
 JS = '''const C=['#1f5fa8','#d9730d','#2e8b57','#7a7a7a'],still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i),cfg={responsive:true,displayModeBar:false};
 const lay=(c,extra)=>Object.assign({height:400,margin:{l:64,r:12,t:34,b:56},font:{family:'Arial',size:14},legend:{orientation:'h',y:1.02,yanchor:'bottom',x:0},barmode:'group',hovermode:'x unified',xaxis:{title:{text:c.x},range:c.xr,type:c.bar?'category':'linear',automargin:true,...(c.bar?{tickangle:0}:{})},yaxis:{title:{text:c.y},range:c.yr,type:c.log?'log':'linear',...(c.log?{dtick:1}:{})}},extra||{});
 // narrow screens: bar labels on several lines, and the 3D camera further away so that the axis names stay visible
@@ -37,7 +39,7 @@ def line(name, x, y, dash=None):
 def bars(name, x, y): return dict(name=name, x=list(x), y=[round(float(v), 4) + 0.0 for v in y])
 
 def build(s):
-    ch = ''.join(f'<section><h2>{c["h"]}</h2><p>{c["t"]}</p><div class="fig" id="c{k}"></div><button id="b{k}" type="button">Play again</button></section>' for k, c in enumerate(s['chapters']))
+    ch = ''.join(f'<section><h2>{c["h"]}</h2><p>{c["t"]}</p><div class="fig" id="c{k}" role="img" aria-label="Chart: {c["h"]}. {c["y"]}."></div><button id="b{k}" type="button">Play again</button></section>' for k, c in enumerate(s['chapters']))
     sl = ''.join(f'<label>{q["name"]} <output id="o{n}"></output><input id="s{n}" type="range" min="0" max="{len(q["v"]) - 1}" step="1" value="{q["start"]}"></label>' for n, q in enumerate(s['tool']['s']))
     link = lambda t: f'<a href="{t[1]}">{t[0]}</a>' if isinstance(t, tuple) else t
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{link(c)}</td></tr>' for a, b, c in s['inputs'])
@@ -45,12 +47,12 @@ def build(s):
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{s["title"]}</title><meta name="description" content="{s["lead"]}">
 <script src="https://cdn.plot.ly/plotly-3.0.1.min.js" charset="utf-8"></script><style>{CSS}</style></head><body><div id="bar"></div><main>
-<h1>{s["title"]}</h1><p>{s["lead"]}</p><p><small>By Rajat Kumar, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. A small teaching model with made-up inputs, not checked against measurements.</small></p>
+<h1>{s["title"]}</h1><p>{s["lead"]}</p><p><small>By Rajat Kumar, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.</small></p>
 <details><summary>Guess first: {s["guess"][0]}</summary><p>{s["guess"][1]}</p></details>
-{ch}<section><h2>Try it yourself</h2><p>{s["tool"]["t"]}</p>{sl}<p id="ans" aria-live="polite"></p><div class="fig" id="ct"></div></section>
-<section><h2>All results in 3D</h2><p>Every combination of the two sliders in one picture. Drag to turn it. The orange point shows your choice.</p><div id="c3" style="height:520px"></div><button id="t3" type="button">Turn once</button></section>
+{ch}<section><h2>Try it yourself</h2><p>{s["tool"]["t"]}</p>{sl}<p id="ans" aria-live="polite"></p><div class="fig" id="ct" role="img" aria-label="Chart of your slider choice. {s["tool"]["y"]}."></div></section>
+<section><h2>All results in 3D</h2><p>This surface shows all slider settings at once. You can drag it around. The orange point is your current setting.</p><div id="c3" role="group" aria-label="3D chart of all slider combinations" style="height:520px"></div><button id="t3" type="button">Turn once</button></section>
 <section><h2>Input values and where they come from</h2><div class="wide"><table><tr><th>Input</th><th>Value</th><th>Source</th></tr>{rows}</table></div></section>
-<section><h2>What the model leaves out</h2><p>{s["limits"]}</p><p>This is an independent teaching model. It is not peer reviewed, not a publication of the university and not meant for design or investment decisions.</p>
+<section><h2>What the model leaves out</h2><p>{s["limits"]}</p><p>I made this on my own, outside my courses. Nobody has peer reviewed it and it is not a university publication, so please do not use it for design or investment decisions.</p>
 <p><a href="https://github.com/errajat060/{s["repo"]}">Code and references</a> · <a href="https://github.com/errajat060/energy-modelling-projects">Portfolio</a> · <a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a> · <a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p><small>Text, figures and code: MIT licence.</small></section>
 </main><script>const S={data};
 {JS}</script></body></html>'''
