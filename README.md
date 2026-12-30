@@ -130,6 +130,12 @@ Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementat
 - [Hydrogen direct reduction: a simplified balance](https://github.com/errajat060/hydrogen-dri-steel-balance)
 - [Electrolyzer waste heat for district energy](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
 
+## How to cite
+
+R. Kumar, "Solar-hydrogen microgrid sizing," 2026. [Online]. Available: https://github.com/errajat060/solar-hydrogen-microgrid-sizing
+
+Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
+
 ## Licence
 
 The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked thesis and separately installed third-party software retain their own rights and licenses.
