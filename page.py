@@ -62,7 +62,7 @@ def build(s):
     refs = ''.join(f'<div class="ref"><b>{a}</b><br><a href="{u}">{w}</a><br><small>{d}</small></div>' for a, w, d, u in s['refs'])
     data = json.dumps({k: s[k] for k in ('chapters', 'tool')}, separators=(',', ':'), ensure_ascii=False)
     html = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{s["title"]}</title><meta name="description" content="{s["lead"]}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{s["title"]}</title><meta name="description" content="{s["lead"]}"><link rel="canonical" href="https://errajat060.github.io/solar-hydrogen-microgrid-sizing/"><meta property="og:type" content="article"><meta property="og:title" content="{s["title"]}"><meta property="og:description" content="{s["lead"]}"><meta property="og:url" content="https://errajat060.github.io/solar-hydrogen-microgrid-sizing/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/previews/solar-hydrogen-microgrid-sizing.png"><meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.plot.ly/plotly-3.0.1.min.js" charset="utf-8"></script><style>{CSS}</style></head><body><div id="bar"></div><main>
 <h1>{s["title"]}</h1><p>{s["lead"]}</p><p><small>By <a href="https://github.com/errajat060">Rajat Kumar</a>, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.</small></p>
 <details><summary>Guess first: {s["guess"][0]}</summary><p>{s["guess"][1]}</p></details>
