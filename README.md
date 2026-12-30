@@ -1,7 +1,15 @@
 # Solar–hydrogen microgrid sizing
 
+**Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
+
+**Portfolio and contact:** [Energy modelling projects](https://github.com/errajat060/energy-modelling-projects) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
+
+[![Tests](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Cite this work](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8115--8099-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-8115-8099)
 [![Portfolio](https://img.shields.io/badge/portfolio-12%20projects-1f5fa8)](https://github.com/errajat060/energy-modelling-projects)
+
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](model.py)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](requirements.txt)
 [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](requirements.txt)
@@ -13,7 +21,33 @@ How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply
 
 **Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the thesis below. Do not use this model alone for design, safety, investment, or operational decisions.
 
-## Run
+## New to the topic? Start here
+
+An island grid with only solar power has no electricity at night. Hydrogen can carry energy from day to night: an electrolyzer makes it, a tank stores it and a fuel cell turns it back into electricity. This model finds the cheapest sizes of all four parts.
+
+**Guess first:** The fuel cell only has to cover a few kilowatts at night. Is about the same solar power enough?
+
+<details>
+<summary>Show the answer</summary>
+
+No. The example needs 31 kW of solar for a 6 kW fuel cell. The sun must cover the day, fill the tank for the night and make up for the losses of the hydrogen path.
+
+</details>
+
+## Results
+
+| Part | Best size in the example |
+|---|---:|
+| Solar | 31.2 kW |
+| Electrolyzer | 18.4 kW |
+| Fuel cell | 6.0 kW |
+| Hydrogen tank | 2.7 kg |
+
+Python with HiGHS and GAMS with CPLEX find the same sizes and the same cost.
+
+These numbers come from the example in this repository, not from a real plant.
+
+## Run it
 
 Python 3.10+ and SciPy's bundled HiGHS solver are required. From this folder:
 
@@ -60,7 +94,7 @@ The example assumes 50 kWh electricity per kg of hydrogen produced and 18 kWh el
 
 This simplified continuous model has perfect foresight, no grid, battery, demand shortfall, hydrogen demand, leakage, compression, startup effects, ramping, degradation, temperature effects or integer unit sizes. It allows simultaneous electrolysis and fuel-cell operation; no discrete operating-mode constraint is imposed. The cyclic condition does not establish feasibility over other days or seasonal weather. Feasibility and cost are sensitive to assumed profiles and coefficients. The implementation uses dense matrices and is intended for small teaching examples, not full-year simulations.
 
-## Credits and reference audit
+## Where the question comes from
 
 Topical inspiration: Dylan Jones, University of North Florida, 2026, [*Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm*](https://digitalcommons.unf.edu/etd/1402/). Thank you to the author for the research inspiration. The university record identifies the thesis as in copyright. This project does not reproduce its text, data, figures, code, methodology, or results: it independently formulates a single-objective LP rather than the thesis's hybrid genetic algorithm.
 
@@ -77,6 +111,19 @@ Project attribution: [Rajat Kumar (ORCID)](https://orcid.org/0009-0009-8115-8099
 
 Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementation and HiGHS LP solves; pytest 9.0.3 ran the tests. GAMS 55.1.0 expressed the alternative model and CPLEX 22.2.0.1 solved it. GitHub Copilot assisted with code and documentation development. These acknowledgments describe software use, not third-party authorship of the project or a transfer of third-party rights.
 
-## License
+## Limits
+
+- All data and costs are made up, and one day repeats forever.
+- No battery, cloudy weeks, seasons or ageing.
+- The model knows the whole day in advance, which a real plant does not.
+
+## The other small models in this series
+
+- [How does compressed hydrogen warm during vessel refueling?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [Offshore wind to hydrogen: water-aware dispatch](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [Hydrogen direct reduction: a simplified balance](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [Electrolyzer waste heat for district energy](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+
+## Licence
 
 The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked thesis and separately installed third-party software retain their own rights and licenses.
