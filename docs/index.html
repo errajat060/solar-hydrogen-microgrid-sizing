@@ -6,7 +6,13 @@ h1{font-size:clamp(29px,5vw,46px);line-height:1.14;margin:0 0 14px;color:#1f5fa8
 details{border-left:4px solid #d9730d;padding:4px 0 4px 16px;margin:24px 0}summary{cursor:pointer;font-weight:bold}button{font:inherit;font-size:15px;color:#1f5fa8;background:none;border:1px solid #9db8d9;border-radius:5px;padding:5px 12px;cursor:pointer}button:hover{background:#f1f5fa}
 label{display:block;margin:0 0 18px;max-width:520px}output{float:right;font-weight:bold}input{width:100%;accent-color:#1f5fa8}#ans{font-size:22px;border-left:4px solid #d9730d;padding-left:14px}
 .wide{overflow-x:auto}table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #dde4ec}small{color:#52606d}
-button{min-height:44px}
+button,.dock{background:rgba(214,229,246,.45);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(31,95,168,.16),0 5px 18px rgba(31,95,168,.18);border-radius:999px}
+button{min-height:44px;padding:8px 20px;font-weight:bold;color:#174a85;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s;touch-action:manipulation}button:hover{background:rgba(190,214,241,.6)}button:active{transform:scale(.94)}
+.dock{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:5px}.dock a{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:bold;color:#1d2733;text-decoration:none;white-space:nowrap}.dock a[aria-current]{color:#174a85}
+.dock i{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 1px 5px rgba(31,95,168,.25);transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s}
+main{padding-bottom:130px}section{scroll-margin-top:0}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d9730d;outline-offset:3px}
+input[type=range]{height:44px;margin:0;touch-action:pan-y}
+@media (max-width:420px){.dock a{padding:0 13px;font-size:14px}}@media (prefers-reduced-transparency:reduce){button,.dock{background:#e6eff9;-webkit-backdrop-filter:none;backdrop-filter:none}}@media (prefers-reduced-motion:reduce){button,.dock i{transition:none}}@media print{.dock{display:none}}
 .ref{border-left:3px solid #1f5fa8;padding:.2rem 0 .2rem .9rem;margin:1rem 0}
 @media (prefers-reduced-motion:no-preference){.js .ref{opacity:0;transform:translateX(-24px);transition:opacity .7s,transform .7s}.js .ref.on{opacity:1;transform:none}}
 </style></head><body><div id="bar"></div><main>
@@ -42,4 +48,11 @@ Plotly.newPlot('c3',[{type:'surface',x:T.s[1].v,y:T.s[0].v,z:Z,colorscale:[[0,'#
 function dot(){const i=+$('s0').value,j=+$('s1').value;Plotly.restyle('c3',{x:[[T.s[1].v[j]]],y:[[T.s[0].v[i]]],z:[[Z[i][j]]]},[1]);}dot();
 function turn(){if(still)return;const a=performance.now();(function go(b){const f=Math.min(1,(b-a)/6000),w=-.82+f*2*Math.PI;Plotly.relayout('c3',{'scene.camera.eye':{x:2.2*far()*Math.cos(w),y:2.2*far()*Math.sin(w),z:.8*far()}});if(f<1)requestAnimationFrame(go);})(a);}
 $('t3').onclick=turn;
-let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth===wide)return;wide=innerWidth;S.chapters.forEach((c,k)=>{if(c.bar)frame(k,1);});Plotly.relayout('c3',{'scene.camera.eye':{x:1.5*far(),y:-1.6*far(),z:.8*far()}});});</script></body></html>
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth===wide)return;wide=innerWidth;S.chapters.forEach((c,k)=>{if(c.bar)frame(k,1);});Plotly.relayout('c3',{'scene.camera.eye':{x:1.5*far(),y:-1.6*far(),z:.8*far()}});});
+(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,at=q=>{const e=document.querySelector(q);if(!e)return;let h=e.closest('section')||e;if(h===e)while(h.parentElement&&h.parentElement.tagName!=='MAIN')h=h.parentElement;while(h.tagName!=='SECTION'&&h.tagName!=='H2'&&h.previousElementSibling)h=h.previousElementSibling;return h};
+const stops=[['Charts','#c0'],['Try it','#s0'],['3D','#c3'],['Sources','.wide'],['Prices','#land'],['Try it','#cost'],['Programs','.cards'],['Good to know','#know']].map(([n,q])=>[n,at(q)]).filter(q=>q[1]);
+const dock=document.createElement('nav');dock.className='dock';dock.setAttribute('aria-label','Parts of this page');const pill=document.createElement('i');dock.append(pill);
+const links=stops.map(([n,e],k)=>{e.id=e.id||'part'+k;const a=document.createElement('a');a.href='#'+e.id;a.textContent=n;a.onclick=v=>{v.preventDefault();e.scrollIntoView({behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.href)};dock.append(a);return a});document.body.append(dock);
+let now=-1;const mark=()=>{let k=-1;stops.forEach((q,n)=>{if(q[1].getBoundingClientRect().top<innerHeight*.45)k=n});if(k===now)return;now=k;links.forEach((a,n)=>n===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));pill.style.width=k<0?'0':links[k].offsetWidth+'px';if(k>=0)pill.style.transform=`translateX(${links[k].offsetLeft}px)`};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{now=-2;mark()});mark();
+const ct=document.getElementById('ct'),s0=document.getElementById('s0');if(ct&&ct.on&&s0)ct.on('plotly_click',v=>{const q=v.points.find(w=>w.curveNumber===0);if(q){s0.value=q.pointIndex;s0.dispatchEvent(new Event('input',{bubbles:true}))}});})();</script></body></html>
