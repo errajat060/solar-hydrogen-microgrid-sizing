@@ -1,5 +1,14 @@
 # Solar–hydrogen microgrid sizing
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Portfolio](https://img.shields.io/badge/portfolio-12%20projects-1f5fa8)](https://github.com/errajat060/energy-modelling-projects)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](model.py)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](requirements.txt)
+[![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](requirements.txt)
+[![Solver: HiGHS](https://img.shields.io/badge/solver-HiGHS-2e7d32)](https://highs.dev)
+[![GAMS](https://img.shields.io/badge/GAMS-1f4e79)](gams)
+[![Solver: CPLEX](https://img.shields.io/badge/solver-CPLEX-052FAD)](gams)
+
 How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply an islanded load over a repeating day? This independent educational model uses linear programming and **synthetic data** to explore that question.
 
 **Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the thesis below. Do not use this model alone for design, safety, investment, or operational decisions.
