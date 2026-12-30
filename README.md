@@ -7,7 +7,6 @@
 [![Tests](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml)
 [![Paper: PDF](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/paper.pdf)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
-[![Cite this work](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8115--8099-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-8115-8099)
 [![Portfolio](https://img.shields.io/badge/portfolio-12%20projects-1f5fa8)](https://github.com/errajat060/energy-modelling-projects)
 
