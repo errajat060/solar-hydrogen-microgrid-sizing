@@ -20,7 +20,7 @@
 
 How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply an islanded load over a repeating day? This independent educational model uses linear programming and **synthetic data** to explore that question.
 
-**Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the thesis below. Do not use this model alone for design, safety, investment, or operational decisions.
+**Not validated against a real system.** The inputs, cost coefficients and outputs are illustrative, not measurements, forecasts, or results from the source below. Do not use this model alone for design, safety, investment, or operational decisions.
 
 ![Animated chart: solar power, electrolyzer, fuel cell and hydrogen tank over one day](figures/animation.gif)
 
@@ -105,13 +105,13 @@ This simplified continuous model has perfect foresight, no grid, battery, demand
 
 ## Where the question comes from
 
-Topical inspiration: Dylan Jones, University of North Florida, 2026, [*Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm*](https://digitalcommons.unf.edu/etd/1402/). Thank you to the author for the research inspiration. The university record identifies the thesis as in copyright. This project does not reproduce its text, data, figures, code, methodology, or results: it independently formulates a single-objective LP rather than the thesis's hybrid genetic algorithm.
+Topic source: Dylan Jones, University of North Florida, 2026, [*Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm*](https://digitalcommons.unf.edu/etd/1402/). Thank you to the author for the research inspiration. The university record identifies the work as in copyright. This project does not reproduce its text, data, figures, code, methodology, or results: it independently formulates a single-objective LP rather than that work's hybrid genetic algorithm.
 
 Project attribution: [Rajat Kumar (ORCID)](https://orcid.org/0009-0009-8115-8099).
 
 | Material | Origin and reuse |
 |---|---|
-| Thesis | Linked for topic and bibliographic attribution only; copyright remains with its rights holder. |
+| Topic source | Linked for topic and bibliographic attribution only; copyright remains with its rights holder. |
 | Model, example and tests | Independently written for this project; all example numbers are synthetic assumptions. |
 | Python, NumPy, SciPy, pytest and HiGHS | External software under their respective licenses; installed separately, not included here. See their distribution metadata for license details. |
 | GAMS and CPLEX | Separately installed proprietary modeling and solver software; their own license terms apply. |
@@ -135,4 +135,4 @@ Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementat
 
 ## Licence
 
-The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked thesis and separately installed third-party software retain their own rights and licenses.
+The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked source and separately installed third-party software retain their own rights and licenses.

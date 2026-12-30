@@ -10,8 +10,8 @@ def study():
     el, fc = list(range(42, 61, 2)), list(range(12, 25)); run = lambda a, b: solve(replace(base, electrolyzer_kwh_per_kg=a, fuel_cell_kwh_per_kg=b))
     g = [[run(a, b) for b in fc] for a in el]
     lo, hi = run(50, 14), run(50, 22); low, top = min(r.hydrogen_end_kg), max(r.hydrogen_end_kg)
-    return dict(repo='solar-hydrogen-microgrid-sizing', thanks='Thank you to the author. I took only the topic from this thesis. The model, the numbers and the text here are my own.',
-      refs=[('Dylan Jones', 'Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm', 'Thesis, University of North Florida, 2026', 'https://digitalcommons.unf.edu/etd/1402/')],
+    return dict(repo='solar-hydrogen-microgrid-sizing', thanks='Thank you to the author. I took only the topic from this work. The model, the numbers and the text here are my own.',
+      refs=[('Dylan Jones', 'Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm', 'University of North Florida, 2026', 'https://digitalcommons.unf.edu/etd/1402/')],
       title='How big must a solar and hydrogen island grid be?',
       lead='With only solar panels, an island grid goes dark at night. One way out is to make hydrogen at noon and use it in a fuel cell after sunset. I let an optimizer look for the cheapest sizes.',
       guess=('the fuel cell only has to cover a few kilowatts at night. Is about the same solar power enough?', f'No. The example needs {r.pv_kw:.0f} kW of solar for a {r.fuel_cell_kw:.0f} kW fuel cell. The panels also have to fill the tank for the night, and a lot of energy is lost on the way through hydrogen.'),

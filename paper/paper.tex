@@ -8,10 +8,10 @@
 \begin{document}\maketitle
 \begin{abstract}An island grid with only solar power has no electricity at night. Hydrogen can carry energy from noon to the night. A linear program finds the cheapest sizes for one repeating day with a demand of 3 to 6 kW. The result is 31.2 kW of solar panels, an electrolyzer of 18.4 kW, a fuel cell of 6.0 kW and a tank of 2.7 kg. Only 36 \% of the electricity that goes into hydrogen comes back, so the solar plant must be five times larger than the highest demand.\end{abstract}
 \begin{IEEEkeywords}microgrid, solar power, hydrogen storage, fuel cell, linear programming\end{IEEEkeywords}
-\begingroup\renewcommand\thefootnote{}\footnotetext{Independent short paper on a small educational model, not peer reviewed and not a publication of any university. The author of the thesis \cite{thesis} was not involved and has not reviewed it. AI tools helped with code and text.}\endgroup
+\begingroup\renewcommand\thefootnote{}\footnotetext{Independent short paper on a small educational model, not peer reviewed and not a publication of any university. The author of the topic source \cite{source} was not involved and has not reviewed it. AI tools helped with code and text.}\endgroup
 
 \section{Introduction}
-Jones \cite{thesis} sizes solar and hydrogen microgrids with a genetic algorithm and several goals. This paper takes the topic and makes it as small as possible: one day, one goal and a linear program, which always finds the best solution. The question is what sets the size of the solar plant. The data are invented to show the method.
+Jones \cite{source} sizes solar and hydrogen microgrids with a genetic algorithm and several goals. This paper takes the topic and makes it as small as possible: one day, one goal and a linear program, which always finds the best solution. The question is what sets the size of the solar plant. The data are invented to show the method.
 \section{Method}
 The model chooses the sizes of the four parts and their operation in every hour $t$. It minimizes the cost per day
 \begin{equation} 0.25\,P_{pv} + 0.40\,P_{el} + 0.60\,P_{fc} + 0.15\,M \end{equation}
@@ -33,9 +33,9 @@ The losses of the hydrogen path decide the size of the solar plant. In the teste
 \section*{Code and Data}
 All code and inputs are in the repository named above under the MIT licence. Software: Python with NumPy, SciPy (HiGHS) and Matplotlib; GAMS 55.1 with CPLEX and a demo licence.
 \section*{Acknowledgment}
-Thank you to the author of the thesis for making it public. All rights to it stay with its owner.
+Thank you to the author of the topic source for making it public. All rights to it stay with its owner.
 \begin{thebibliography}{9}
-\bibitem{thesis} D. Jones, ``Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm,'' thesis, University of North Florida, Jacksonville, FL, USA, 2026. [Online]. Available: \url{https://digitalcommons.unf.edu/etd/1402/}
+\bibitem{source} D. Jones, ``Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm,'' University of North Florida, Jacksonville, FL, USA, 2026. [Online]. Available: \url{https://digitalcommons.unf.edu/etd/1402/}
 \bibitem{highs} Q. Huangfu and J. A. J. Hall, ``Parallelizing the dual revised simplex method,'' \textit{Mathematical Programming Computation}, vol. 10, no. 1, pp. 119--142, 2018, doi: \href{https://doi.org/10.1007/s12532-017-0130-5}{\nolinkurl{10.1007/s12532-017-0130-5}}.
 \end{thebibliography}
 \clearpage\onecolumn\appendices
