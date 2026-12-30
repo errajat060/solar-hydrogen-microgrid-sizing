@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Solar-hydrogen microgrid sizing"
+title: "How big must a solar and hydrogen island grid be?"
 authors:
   - family-names: Kumar
     given-names: Rajat

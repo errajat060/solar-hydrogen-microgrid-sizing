@@ -1,4 +1,4 @@
-# Solar–hydrogen microgrid sizing
+# How big must a solar and hydrogen island grid be?
 
 **Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
 
@@ -125,14 +125,14 @@ Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementat
 
 ## The other small models in this series
 
-- [How does compressed hydrogen warm during vessel refueling?](https://github.com/errajat060/compressed-hydrogen-bunkering)
-- [Offshore wind to hydrogen: water-aware dispatch](https://github.com/errajat060/offshore-wind-hydrogen-water)
-- [Hydrogen direct reduction: a simplified balance](https://github.com/errajat060/hydrogen-dri-steel-balance)
-- [Electrolyzer waste heat for district energy](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+- [Why does a hydrogen vessel get hot when it is filled?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [Can an offshore wind plant make hydrogen and its own water?](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [How much electricity does iron from hydrogen need?](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [Can the waste heat of an electrolyzer warm homes?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
 
 ## How to cite
 
-R. Kumar, "Solar-hydrogen microgrid sizing," 2026. [Online]. Available: https://github.com/errajat060/solar-hydrogen-microgrid-sizing
+R. Kumar, "How big must a solar and hydrogen island grid be?," 2026. [Online]. Available: https://github.com/errajat060/solar-hydrogen-microgrid-sizing
 
 Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
 
