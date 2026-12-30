@@ -1,0 +1,43 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newtxtext,newtxmath,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl,adjustbox,cite,placeins}
+\usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={How big must a solar and hydrogen island grid be?},pdfauthor={Rajat Kumar}}\urlstyle{same}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true,showstringspaces=false}
+\emergencystretch=1.5em
+\title{How big must a solar and hydrogen island grid be?}
+\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/solar-hydrogen-microgrid-sizing}\\30 December 2026}}
+\begin{document}\maketitle
+\begin{abstract}An island grid with only solar power has no electricity at night. Hydrogen can carry energy from noon to the night. A linear program finds the cheapest sizes for one repeating day with a demand of 3 to 6 kW. The result is 31.2 kW of solar panels, an electrolyzer of 18.4 kW, a fuel cell of 6.0 kW and a tank of 2.7 kg. Only 36 \% of the electricity that goes into hydrogen comes back, so the solar plant must be five times larger than the highest demand.\end{abstract}
+\begin{IEEEkeywords}microgrid, solar power, hydrogen storage, fuel cell, linear programming\end{IEEEkeywords}
+\begingroup\renewcommand\thefootnote{}\footnotetext{Independent short paper on a small educational model, not peer reviewed and not a publication of any university. The author of the thesis \cite{thesis} was not involved and has not reviewed it. AI tools helped with code and text.}\endgroup
+
+\section{Introduction}
+Jones \cite{thesis} sizes solar and hydrogen microgrids with a genetic algorithm and several goals. This paper takes the topic and makes it as small as possible: one day, one goal and a linear program, which always finds the best solution. The question is what sets the size of the solar plant. The data are invented to show the method.
+\section{Method}
+The model chooses the sizes of the four parts and their operation in every hour $t$. It minimizes the cost per day
+\begin{equation} 0.25\,P_{pv} + 0.40\,P_{el} + 0.60\,P_{fc} + 0.15\,M \end{equation}
+for the sizes in kW and the tank $M$ in kg. The numbers are assumed weights without a real currency. In every hour
+\begin{align} g_t + f_t &= L_t + e_t, \\ m_t &= m_{t-1} + e_t/50 - f_t/18, \end{align}
+where $g$ is the solar power used, $f$ the fuel cell, $L$ the demand, $e$ the electrolyzer and $m$ the hydrogen in the tank. The electrolyzer needs 50 kWh/kg and the fuel cell gives 18 kWh/kg. The tank ends the day as full as it started. The sun reaches 90 \% of the panel size at noon. HiGHS \cite{highs} solves the program.
+\section{Results and Discussion}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figure.png}\caption{Best operation over the day, and solar power needed against the performance of the fuel cell.}\end{figure}
+\begin{table}[t]\centering\caption{Sizes for different efficiencies (EL electrolyzer, FC fuel cell)}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{rrrrrr}\toprule EL, kWh/kg & FC, kWh/kg & solar, kW & EL, kW & FC, kW & tank, kg \\ \midrule 50 & 18 & 31.2 & 18.4 & 6.0 & 2.72 \\ 42 & 18 & 27.9 & 15.9 & 6.0 & 2.76 \\ 60 & 18 & 35.4 & 21.5 & 6.0 & 2.69 \\ 50 & 14 & 37.1 & 22.9 & 6.0 & 3.45 \\ 50 & 22 & 27.4 & 15.6 & 6.0 & 2.26 \\ \bottomrule\end{tabular}\end{adjustbox}\end{table}
+The demand is 108 kWh a day, but the grid uses 195 kWh of solar power. 136 kWh go into the electrolyzer and only 49 kWh come back from the fuel cell. The rest, 59 kWh, goes directly from the panels to the demand.
+
+The way through hydrogen keeps $18/50 = 36$ \% of the electricity. This number sets the size of the solar plant. Table~I and Fig.~1 show that the fuel cell matters most: from 14 to 22 kWh/kg, the solar plant shrinks from 37.1 to 27.4 kW. The fuel cell itself stays at 6 kW, because it must cover the highest demand of the evening alone.
+\section{Verification}
+The same problem is written in GAMS and solved with CPLEX. Cost and all four sizes agree with Python. A second set of linear programs searches for other sizes with the same cost and finds none within the tolerance. Agreement of two programs shows that the equations are written correctly, not that they describe a real grid.
+\section{Limitations}
+One clear day repeats forever, and the model knows it in advance. Batteries, cloudy weeks, seasons, ageing, compression and heat are missing. A battery would probably be the better choice for a single night, because it loses less energy.
+\section{Conclusion}
+The losses of the hydrogen path decide the size of the solar plant. In the tested range a better fuel cell helps most. The next step is a battery as a competitor and a full year of weather.
+\section*{Code and Data}
+All code and inputs are in the repository named above under the MIT licence. Software: Python with NumPy, SciPy (HiGHS) and Matplotlib; GAMS 55.1 with CPLEX and a demo licence.
+\section*{Acknowledgment}
+Thank you to the author of the thesis for making it public. All rights to it stay with its owner.
+\begin{thebibliography}{9}
+\bibitem{thesis} D. Jones, ``Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm,'' thesis, University of North Florida, Jacksonville, FL, USA, 2026. [Online]. Available: \url{https://digitalcommons.unf.edu/etd/1402/}
+\bibitem{highs} Q. Huangfu and J. A. J. Hall, ``Parallelizing the dual revised simplex method,'' \textit{Mathematical Programming Computation}, vol. 10, no. 1, pp. 119--142, 2018, doi: \href{https://doi.org/10.1007/s12532-017-0130-5}{\nolinkurl{10.1007/s12532-017-0130-5}}.
+\end{thebibliography}
+\clearpage\onecolumn\appendices
+\section{GAMS model}\lstinputlisting{../gams/solar_hydrogen.gms}
+\end{document}
