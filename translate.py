@@ -1,7 +1,8 @@
-"""Makes the German and Italian versions of the reading page from the English one. Standard library only.
+"""Makes the German, Italian and Punjabi versions of the reading page from the English one. Standard library only.
 
 languages.json holds each English text with its translation. A # stands for a number: all numbers are taken
-from the English page, so the three languages can never show different results. The English page is the original.
+from the English page, so the languages can never show different results. The English page is the original.
+The Punjabi page is for readers who are not engineers: it leaves out the table of inputs and the list of programs.
 """
 import json
 import re
@@ -14,12 +15,17 @@ WORDS = {
                note="Deutsche Fassung, mit Hilfe von KI übersetzt. Im Zweifel gilt die englische Seite."),
     "it": dict(name="Italiano", nav="Lingua", listen="Ascolta", stop="Ferma", source="Fonte", voice="it-IT",
                note="Versione italiana, tradotta con l'aiuto dell'IA. In caso di dubbio vale la pagina inglese."),
+    "pa": dict(name="ਪੰਜਾਬੀ", nav="ਭਾਸ਼ਾ", listen="ਸੁਣੋ", stop="ਰੋਕੋ", source="ਸਰੋਤ", voice="pa-IN",
+               note="ਪੰਜਾਬੀ ਲਿਖਤ AI ਦੀ ਮਦਦ ਨਾਲ ਬਣੀ ਆ। ਫ਼ਰਕ ਹੋਵੇ ਤਾਂ ਅੰਗਰੇਜ਼ੀ ਸਫ਼ਾ ਸਹੀ ਮੰਨਿਆ ਜਾਵੇ। ਅੰਕੜਿਆਂ ਦੇ ਸਰੋਤ ਅੰਗਰੇਜ਼ੀ ਸਫ਼ੇ ’ਤੇ ਨੇ।"),
 }
+# parts of the English page that the Punjabi page leaves out
+LEFT_OUT = [r"<section><h2>Input values and where they come from</h2>.*?</section>", r"<h2>One question, many programs</h2>.*?</div>",
+            r'<section class="methods".*?</section>', r'<div class="status-list".*?</div>', r'<a href="#methods">Methods</a>']
 NUMBER = re.compile(r"(?<![\w#])-?\d+(?:[.,]\d+)*")
-STYLE = """<style>.lang{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:1160px;margin:0 auto 18px;font:600 16px/1.4 Arial,Helvetica,sans-serif}.lang a{display:flex;align-items:center;min-height:44px;padding:0 8px;color:#1f5fa8;text-decoration:none;border-radius:999px}.lang a:hover{background:#eef3fa}.lang a[aria-current]{color:#1d2733;box-shadow:inset 0 -3px #d9730d;border-radius:0}.lang button{margin:0 0 0 auto;min-height:44px;padding:8px 15px;border:1px solid #9db8d9;border-radius:999px;background:#fff;color:#174a85;font:inherit;cursor:pointer}.lang button[hidden]{display:none}.hero+.content,.lang.bar{box-sizing:border-box}.lang.bar{margin:0 auto;padding:8px 20px}@media(max-width:380px){.dock a{padding:0 8px!important;font-size:12.5px!important}}@media print{.lang{display:none}}</style>"""
-# reads the page aloud with the voice of the device; nothing is sent to a server by this script
-SPEAK = """<script>(()=>{const b=document.getElementById('say'),s=window.speechSynthesis;if(!b||!s||!window.SpeechSynthesisUtterance)return;b.hidden=false;let on=0;const end=()=>{on=0;b.textContent=b.dataset.a;b.setAttribute('aria-pressed','false')};
-b.onclick=()=>{s.cancel();if(on)return end();on=1;b.textContent=b.dataset.b;b.setAttribute('aria-pressed','true');const L=[...document.querySelectorAll('main h1,main h2,main h3,main p,main summary')].filter(e=>!e.closest('nav')&&!(e.tagName==='P'&&e.querySelectorAll('a').length>2)).map(e=>e.textContent.trim()).filter(Boolean),v=s.getVoices().find(v=>v.lang.replace('_','-').startsWith(b.dataset.l.slice(0,2)));let k=0;(function next(){if(!on)return;if(k>=L.length)return end();const u=new SpeechSynthesisUtterance(L[k++]);u.lang=b.dataset.l;if(v)u.voice=v;u.onend=next;u.onerror=end;s.speak(u)})()};addEventListener('pagehide',()=>s.cancel())})()</script>"""
+STYLE = """<style>.lang{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:1160px;margin:0 auto 18px;font:600 16px/1.4 Arial,Helvetica,sans-serif}.lang a{display:flex;align-items:center;min-height:44px;padding:0 8px;color:#1f5fa8;text-decoration:none;border-radius:999px}.lang a:hover{background:#eef3fa}.lang a[aria-current]{color:#1d2733;box-shadow:inset 0 -3px #d9730d;border-radius:0}.lang button{margin:0 0 0 auto;min-height:44px;padding:8px 15px;border:1px solid #9db8d9;border-radius:999px;background:#fff;color:#174a85;font:inherit;cursor:pointer}[hidden]{display:none!important}.reading .dock{display:none!important}main .rd-now{background:#fff1cc!important;box-shadow:0 0 0 8px #fff1cc!important;color:#1d2733!important}.hero+.content,.lang.bar{box-sizing:border-box}.lang.bar{margin:0 auto;padding:8px 20px}@media(max-width:380px){.dock a{padding:0 8px!important;font-size:12.5px!important}}@media print{.lang,.rd-bar{display:none}}</style>"""
+FONT = """<style>@font-face{font-family:Gurmukhi;src:url(/energy-modelling-projects/fonts/gurmukhi.woff2) format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0A00-0A7F}body,button,input,.lang,.rd-bar button{font-family:Gurmukhi,Arial,Helvetica,sans-serif!important}body{line-height:1.75}h1,h2{line-height:1.4!important;letter-spacing:0!important}</style>"""
+# The reader reads the page aloud with the voice of the device; nothing is sent to a server by this script.
+READER = json.loads((Path(__file__).resolve().parent / "reader.json").read_text(encoding="utf-8"))
 
 # copied text takes its source with it; short selections stay as they are
 COPY = """<script>document.addEventListener('copy',e=>{const s=String(getSelection()).trim();if(s.length<40||!e.clipboardData)return;e.clipboardData.setData('text/plain',s+'\\n\\n@WORD: Rajat Kumar, "'+document.querySelector('h1').textContent.trim()+'", '+document.querySelector('link[rel=canonical]').href);e.preventDefault()})</script>"""
@@ -31,24 +37,27 @@ def key(text):
 
 
 def local(number):
-    """English number to German and Italian writing: 10,500.5 becomes 10.500,5."""
+    """English number to German and Italian writing: 10,500.5 becomes 10.500,5. Punjabi writes numbers like English."""
     return number.translate(str.maketrans(",.", ".,"))
 
 
 class Table:
     def __init__(self, words, code):
-        self.words, self.at, self.missing = words, ("de", "it").index(code), set()
+        self.words, self.at, self.missing = words, ("de", "it", "pa").index(code), set()
+        self.local = str if code == "pa" else local
 
     def text(self, text):
         flat = " ".join(text.split())
         numbers = NUMBER.findall(flat)
         found = self.words.get(key(flat))
+        if found is not None and len(found) <= self.at:
+            found = found if found[0] == "=" else None
         if found is None:
             if re.search(r"[A-Za-z]{2}", re.sub(r"https?://\S+", "", flat)):
                 self.missing.add(key(flat))
-            return NUMBER.sub(lambda m: local(m[0]), text)
-        out, count = found[self.at], iter(numbers)
-        out = re.sub(r"[#§]", lambda m: next(count) if m[0] == "§" else local(next(count)), key(flat) if out == "=" else out)
+            return NUMBER.sub(lambda m: self.local(m[0]), text)
+        out, count = found[min(self.at, len(found) - 1)], iter(numbers)
+        out = re.sub(r"[#§]", lambda m: next(count) if m[0] == "§" else self.local(next(count)), key(flat) if out == "=" else out)
         if next(count, None) is not None:
             raise ValueError("a number is missing in the translation of: " + flat)
         return text[:len(text) - len(text.lstrip())] + out + text[len(text.rstrip()):]
@@ -57,12 +66,15 @@ class Table:
 def version(page, words, code):
     """One translated page, and the list of texts that have no translation."""
     t = Table(words, code)
+    if code == "pa":
+        for part in LEFT_OUT:
+            page = re.sub(part, "", page, flags=re.S)
 
     def label(m):
         chart = re.fullmatch(r"(Chart(?: of your slider choice)?|3D chart of all slider combinations)(?:(: |\. )(.*?)(?:\. ([^.]+))?\.)?", m[2])
         if chart:
-            name = {"Chart": ("Diagramm", "Grafico"), "Chart of your slider choice": ("Diagramm zu Ihrer Wahl", "Grafico della vostra scelta"),
-                    "3D chart of all slider combinations": ("3D-Diagramm aller Kombinationen", "Grafico 3D di tutte le combinazioni")}[chart[1]][t.at]
+            name = {"Chart": ("Diagramm", "Grafico", "ਤਸਵੀਰ"), "Chart of your slider choice": ("Diagramm zu Ihrer Wahl", "Grafico della vostra scelta", "ਤੁਹਾਡੀ ਚੋਣ ਦੀ ਤਸਵੀਰ"),
+                    "3D chart of all slider combinations": ("3D-Diagramm aller Kombinationen", "Grafico 3D di tutte le combinazioni", "ਸਾਰੇ ਨਤੀਜਿਆਂ ਦੀ 3D ਤਸਵੀਰ")}[chart[1]][t.at]
             return m[1] + name + (chart[2] or "") + ". ".join(t.text(q) for q in chart.groups()[2:] if q) + ("." if chart[2] else "") + m[3]
         return m[1] + t.text(m[2]) + m[3]
 
@@ -82,14 +94,15 @@ def version(page, words, code):
             code_text = "const S=" + json.dumps(data(values), separators=(",", ":"), ensure_ascii=False) + code_text[8 + end:]
         def quoted(q):
             name = q[2] if q[2] in words else key(q[2])
-            return q[1] + words[name][t.at].replace("'", "’") + q[1] if name in words and "#" not in name and words[name][t.at] != "=" else q[0]
+            new = (words[name] + ["="])[t.at] if name in words and "#" not in name else "="
+            return q[0] if new == "=" else q[1] + new.replace("'", "’") + q[1]
         code_text = re.sub(r"""(['"])((?:(?!\1)[^\\\n])*)\1""", quoted, code_text)
-        month = ("Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez", "gen feb mar apr mag giu lug ago set ott nov dic")[t.at].split()
+        month = ("Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez", "gen feb mar apr mag giu lug ago set ott nov dic", "ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ")[t.at].split()
         code_text = re.sub(r'"(\d\d) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"',
                            lambda d: f'"{d[1]} {month["Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(d[2])]}"', code_text)
-        hour = ("Grundfall: Stunde ", "Caso base: ora ")[t.at]
+        hour = ("Grundfall: Stunde ", "Caso base: ora ", "ਆਮ ਦਿਨ: ਘੰਟਾ ")[t.at]
         code_text = code_text.replace("Baseline dispatch: hour ", hour)
-        for old, new in (("{height:400,", "{separators:',.',height:400,"), ("{height:520,", "{separators:',.',height:520,"), ("T.s[n].v[v]+", "String(T.s[n].v[v]).replace('.',',')+"),
+        for old, new in () if code == "pa" else (("{height:400,", "{separators:',.',height:400,"), ("{height:520,", "{separators:',.',height:520,"), ("T.s[n].v[v]+", "String(T.s[n].v[v]).replace('.',',')+"),
                          ("toFixed(c.dec??2)", "toFixed(c.dec??2).replace('.',',')"), ("toFixed(2)", "toFixed(2).replace('.',',')"), ("textContent=r+", "textContent=String(r).replace('.',',')+")):
             code_text = code_text.replace(old, new)
         return m[1] + code_text + m[3]
@@ -112,14 +125,14 @@ def finish(page, code, repo):
     link = lambda c: ("./" if c == code else ("" if code == "en" else "../") + ("" if c == "en" else c + "/"))
     nav = "".join(f'<a href="{link(c) or "./"}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == code else ""}>{q["name"]}</a>' for c, q in WORDS.items())
     wide = ' bar' if 'class="hero"' in page else ''
-    nav = f'<nav class="lang{wide}" aria-label="{w["nav"]}">{nav}<button type="button" id="say" hidden aria-pressed="false" data-l="{w["voice"]}" data-a="{w["listen"]}" data-b="{w["stop"]}">{w["listen"]}</button></nav>'
+    nav = f'<nav class="lang{wide}" aria-label="{w["nav"]}">{nav}<button type="button" class="rd-say" id="rd-say" hidden>{w["listen"]}</button></nav>'
     others = "".join(f'<link rel="alternate" hreflang="{c}" href="{base}{"" if c == "en" else c + "/"}">' for c in WORDS) + f'<link rel="alternate" hreflang="x-default" href="{base}">'
     page = page.replace(f'rel="canonical" href="{base}"', f'rel="canonical" href="{here}"').replace(f'property="og:url" content="{base}"', f'property="og:url" content="{here}"')
     if code != "en":
         page = page.replace('src="plotly.min.js"', 'src="../plotly.min.js"')
         page = page.replace(f'href="{SITE}energy-modelling-projects/"', f'href="{SITE}energy-modelling-projects/{code}/"')
         page = page.replace("</main>", f'<p style="max-width:1160px;margin:14px auto;padding:0 {"20px" if wide else "0"}"><small>{w["note"]}</small></p></main>', 1)
-    for old, new in (("</head>", others + STYLE + "</head>"), ("<main>", "<main>" + nav), ("</body>", SPEAK + COPY.replace("@WORD", w["source"]) + "</body>")):
+    for old, new in (("</head>", others + STYLE + (FONT if code == "pa" else "") + "</head>"), ("<main>", "<main>" + nav), ("</body>", READER[code] + COPY.replace("@WORD", w["source"]) + "</body>")):
         if page.count(old) != 1:
             raise ValueError(f"expected {old} once")
         page = page.replace(old, new)
@@ -127,9 +140,11 @@ def finish(page, code, repo):
 
 
 def pages(page, repo, words):
-    """All three languages. Fails when a text has no translation."""
+    """All languages. Fails when a text has no translation."""
+    for title in ("Try it yourself", "Try your own plant"):  # other pages link to the live model
+        page = page.replace(f"<h2>{title}</h2>", f'<h2 id="try">{title}</h2>')
     out = {"": finish(page, "en", repo)}
-    for code in ("de", "it"):
+    for code in ("de", "it", "pa"):
         text, missing = version(page, words, code)
         if missing:
             raise ValueError(f"no {code} translation for: " + " | ".join(sorted(missing)))
@@ -138,7 +153,7 @@ def pages(page, repo, words):
 
 
 def write(page, repo, folder):
-    """Writes index.html, de/index.html and it/index.html into the folder."""
+    """Writes index.html, de/index.html, it/index.html and pa/index.html into the folder."""
     words = json.loads((Path(__file__).resolve().parent / "languages.json").read_text(encoding="utf-8"))
     for code, text in pages(page, repo, words).items():
         target = Path(folder) / code

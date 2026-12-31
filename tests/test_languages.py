@@ -1,4 +1,4 @@
-"""The German and Italian pages must show the same numbers and links as the English page."""
+"""The other languages must show the same numbers and links as the English page."""
 import re
 import sys
 import unittest
@@ -25,8 +25,18 @@ class LanguageTests(unittest.TestCase):
             for a, b in zip(texts, own):
                 self.assertEqual(sorted(translate.NUMBER.findall(b.replace("CC BY 4.0", "CC BY 4,0"))), sorted(map(translate.local, translate.NUMBER.findall(a))), a)
             self.assertEqual([u.replace(f"energy-modelling-projects/{code}/", "energy-modelling-projects/") for u in urls], links)
-            for other in ("en", "de", "it"):
+            for other in ("en", "de", "it", "pa"):
                 self.assertIn(f'hreflang="{other}" href="{translate.SITE}', page)
+
+    def test_punjabi_page_adds_no_number(self):
+        """The Punjabi page leaves parts out, but every number and link on it stands on the English page."""
+        full, texts, links = parts("")
+        page, own, urls = parts("pa")
+        numbers = lambda x: set(translate.NUMBER.findall(x))
+        self.assertIn('<html lang="pa">', page)
+        self.assertLessEqual(numbers(" ".join(own).replace("CC BY 4.0", "")), numbers(" ".join(texts)))
+        self.assertLessEqual({u.replace("energy-modelling-projects/pa/", "energy-modelling-projects/") for u in urls}, set(links))
+        self.assertIn('id="rd-play"', page)
 
 
 if __name__ == "__main__":

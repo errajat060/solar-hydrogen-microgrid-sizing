@@ -5,11 +5,13 @@
  ],
  "# kW solar, # kW electrolyzer, # kg tank": [
   "# kW Solar, # kW Elektrolyseur, Tank mit # kg",
-  "# kW solare, # kW elettrolizzatore, serbatoio da # kg"
+  "# kW solare, # kW elettrolizzatore, serbatoio da # kg",
+  "# kW ਸੋਲਰ ਪੈਨਲ, # kW ਹਾਈਡ੍ਰੋਜਨ ਮਸ਼ੀਨ, # ਕਿਲੋ ਦੀ ਟੈਂਕੀ"
  ],
  "# kWh per kg of hydrogen": [
   "# kWh pro kg Wasserstoff",
-  "# kWh per kg di idrogeno"
+  "# kWh per kg di idrogeno",
+  "ਇੱਕ ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਲਈ # ਯੂਨਿਟ ਬਿਜਲੀ"
  ],
  "# to # kW over # hours": [
   "# bis # kW über # Stunden",
@@ -17,43 +19,53 @@
  ],
  ", M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.": [
   ", Masterstudium Power Engineering, BTU Cottbus-Senftenberg. Ich habe dieses kleine Modell gebaut, um das Thema zu lernen. Die Eingaben sind erfunden und ich habe es nicht mit Messungen verglichen.",
-  ", studi magistrali in Power Engineering, BTU Cottbus-Senftenberg. Ho costruito questo piccolo modello per imparare l'argomento. I dati sono inventati e non l'ho confrontato con misure."
+  ", studi magistrali in Power Engineering, BTU Cottbus-Senftenberg. Ho costruito questo piccolo modello per imparare l'argomento. I dati sono inventati e non l'ho confrontato con misure.",
+  ", ਪਾਵਰ ਇੰਜੀਨੀਅਰਿੰਗ ’ਚ ਮਾਸਟਰ ਦੀ ਪੜ੍ਹਾਈ, BTU Cottbus-Senftenberg। ਇਹ ਛੋਟਾ ਨਮੂਨਾ ਸਿੱਖਣ ਲਈ ਬਣਾਇਆ ਆ। ਇਸ ਦੇ ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਨੇ, ਤੇ ਅਸਲੀ ਮਸ਼ੀਨ ਨਾਲ ਮਿਲਾਏ ਨਹੀਂ ਗਏ।"
  ],
  "A better fuel cell saves solar panels": [
   "Eine bessere Brennstoffzelle spart Solarmodule",
-  "Una cella a combustibile migliore fa risparmiare pannelli"
+  "Una cella a combustibile migliore fa risparmiare pannelli",
+  "ਵਧੀਆ ਬਿਜਲੀ ਸੈੱਲ ਨਾਲ ਪੈਨਲ ਘੱਟ ਚਾਹੀਦੇ ਨੇ"
  ],
  "A tank of # kg carries the night": [
   "Ein Tank mit # kg reicht für die Nacht",
-  "Un serbatoio da # kg copre la notte"
+  "Un serbatoio da # kg copre la notte",
+  "# ਕਿਲੋ ਦੀ ਟੈਂਕੀ ਰਾਤ ਕੱਢ ਦਿੰਦੀ ਆ"
  ],
  "All projects and case studies": [
   "Alle Projekte und Fallstudien",
-  "Tutti i progetti e casi di studio"
+  "Tutti i progetti e casi di studio",
+  "ਸਾਰੇ ਪ੍ਰੋਜੈਕਟ ਪੰਜਾਬੀ ’ਚ"
  ],
  "All results in #D": [
   "Alle Ergebnisse in #D",
-  "Tutti i risultati in #D"
+  "Tutti i risultati in #D",
+  "ਸਾਰੇ ਨਤੀਜੇ #D ਤਸਵੀਰ ’ਚ"
  ],
  "Around noon there is much more solar power than the grid needs, and the electrolyzer uses the rest. In the evening the fuel cell takes over.": [
   "Gegen Mittag gibt es viel mehr Solarstrom, als das Netz braucht, und der Elektrolyseur nutzt den Rest. Am Abend übernimmt die Brennstoffzelle.",
-  "Intorno a mezzogiorno c'è molta più energia solare di quanta ne serva alla rete, e l'elettrolizzatore usa il resto. La sera subentra la cella a combustibile."
+  "Intorno a mezzogiorno c'è molta più energia solare di quanta ne serva alla rete, e l'elettrolizzatore usa il resto. La sera subentra la cella a combustibile.",
+  "ਦੁਪਹਿਰ ਨੂੰ ਲੋੜ ਤੋਂ ਬਹੁਤ ਵੱਧ ਬਿਜਲੀ ਬਣਦੀ ਆ, ਤੇ ਬਾਕੀ ਬਿਜਲੀ ਨਾਲ ਹਾਈਡ੍ਰੋਜਨ ਬਣਦੀ ਆ। ਸ਼ਾਮ ਨੂੰ ਹਾਈਡ੍ਰੋਜਨ ਤੋਂ ਬਿਜਲੀ ਬਣਨ ਲੱਗਦੀ ਆ।"
  ],
  "By": [
   "Von",
-  "Di"
+  "Di",
+  "ਲੇਖਕ:"
  ],
  "Change how well the electrolyzer and the fuel cell work. The optimizer finds new sizes for every combination.": [
   "Ändern Sie, wie gut Elektrolyseur und Brennstoffzelle arbeiten. Der Optimierer findet für jede Kombination neue Größen.",
-  "Cambiate quanto bene lavorano l'elettrolizzatore e la cella a combustibile. L'ottimizzatore trova nuove dimensioni per ogni combinazione."
+  "Cambiate quanto bene lavorano l'elettrolizzatore e la cella a combustibile. L'ottimizzatore trova nuove dimensioni per ogni combinazione.",
+  "ਦੋਵੇਂ ਮਸ਼ੀਨਾਂ ਕਿੰਨੀਆਂ ਵਧੀਆ ਨੇ, ਬਦਲ ਕੇ ਦੇਖੋ। ਕੰਪਿਊਟਰ ਹਰ ਚੋਣ ਲਈ ਨਵਾਂ ਆਕਾਰ ਲੱਭਦਾ ਆ।"
  ],
  "Charts": [
   "Kurven",
-  "Grafici"
+  "Grafici",
+  "ਤਸਵੀਰਾਂ"
  ],
  "Code and references": [
   "Code und Quellen",
-  "Codice e fonti"
+  "Codice e fonti",
+  "ਕੋਡ ਤੇ ਸਰੋਤ"
  ],
  "Costs per day": [
   "Kosten pro Tag",
@@ -61,59 +73,73 @@
  ],
  "Demand": [
   "Bedarf",
-  "Domanda"
+  "Domanda",
+  "ਲੋੜ"
  ],
  "Dylan Jones": [
+  "=",
   "=",
   "="
  ],
  "Electricity from the fuel cell, kWh per kg": [
   "Strom aus der Brennstoffzelle, kWh pro kg",
-  "Elettricità dalla cella a combustibile, kWh per kg"
+  "Elettricità dalla cella a combustibile, kWh per kg",
+  "ਇੱਕ ਕਿਲੋ ਤੋਂ ਮਿਲੀ ਬਿਜਲੀ, ਯੂਨਿਟ"
  ],
  "Electrolyzer": [
   "Elektrolyseur",
-  "Elettrolizzatore"
+  "Elettrolizzatore",
+  "ਹਾਈਡ੍ਰੋਜਨ ਮਸ਼ੀਨ"
  ],
  "Electrolyzer needs": [
   "Bedarf des Elektrolyseurs",
-  "Consumo dell'elettrolizzatore"
+  "Consumo dell'elettrolizzatore",
+  "ਹਾਈਡ੍ਰੋਜਨ ਮਸ਼ੀਨ ਲੈਂਦੀ ਆ"
  ],
  "Electrolyzer, kWh per kg": [
   "Elektrolyseur, kWh pro kg",
-  "Elettrolizzatore, kWh per kg"
+  "Elettrolizzatore, kWh per kg",
+  "ਹਾਈਡ੍ਰੋਜਨ ਮਸ਼ੀਨ, ਇੱਕ ਕਿਲੋ ਲਈ ਯੂਨਿਟ"
  ],
  "Fuel cell": [
   "Brennstoffzelle",
-  "Cella a combustibile"
+  "Cella a combustibile",
+  "ਬਿਜਲੀ ਸੈੱਲ"
  ],
  "Fuel cell gives": [
   "Ertrag der Brennstoffzelle",
-  "Resa della cella a combustibile"
+  "Resa della cella a combustibile",
+  "ਬਿਜਲੀ ਸੈੱਲ ਦਿੰਦਾ ਆ"
  ],
  "Good to know": [
   "Hinweise",
-  "Note"
+  "Note",
+  "ਯਾਦ ਰੱਖੋ"
  ],
  "Guess first: the fuel cell only has to cover a few kilowatts at night. Is about the same solar power enough?": [
   "Raten Sie zuerst: Die Brennstoffzelle muss nachts nur wenige Kilowatt liefern. Reicht etwa gleich viel Solarleistung?",
-  "Provate a indovinare: di notte la cella a combustibile deve coprire solo pochi kilowatt. Basta circa la stessa potenza solare?"
+  "Provate a indovinare: di notte la cella a combustibile deve coprire solo pochi kilowatt. Basta circa la stessa potenza solare?",
+  "ਪਹਿਲਾਂ ਸੋਚੋ: ਰਾਤ ਨੂੰ ਸਿਰਫ਼ ਕੁਝ ਕਿਲੋਵਾਟ ਚਾਹੀਦੇ ਨੇ। ਕੀ ਓਨੇ ਹੀ ਸੋਲਰ ਪੈਨਲ ਕਾਫ਼ੀ ਨੇ?"
  ],
  "Hour of the day": [
   "Stunde des Tages",
-  "Ora del giorno"
+  "Ora del giorno",
+  "ਦਿਨ ਦਾ ਘੰਟਾ"
  ],
  "How big must a solar and hydrogen island grid be?": [
   "Wie groß muss ein Inselnetz mit Solar und Wasserstoff sein?",
-  "Quanto deve essere grande una rete isolata con sole e idrogeno?"
+  "Quanto deve essere grande una rete isolata con sole e idrogeno?",
+  "ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲਣ ਵਾਲਾ ਬਿਜਲੀ ਪ੍ਰਬੰਧ ਕਿੰਨਾ ਵੱਡਾ ਹੋਵੇ?"
  ],
  "Hydrogen in the tank, kg": [
   "Wasserstoff im Tank, kg",
-  "Idrogeno nel serbatoio, kg"
+  "Idrogeno nel serbatoio, kg",
+  "ਟੈਂਕੀ ’ਚ ਹਾਈਡ੍ਰੋਜਨ, ਕਿਲੋ"
  ],
  "I made this on my own, outside my courses. Nobody has peer reviewed it and it is not a university publication, so please do not use it for design or investment decisions.": [
   "Ich habe das selbstständig gemacht, außerhalb meiner Kurse. Es ist nicht von Fachleuten begutachtet und keine Veröffentlichung der Universität. Bitte nutzen Sie es nicht für Planung oder Investitionen.",
-  "L'ho fatto da solo, fuori dai miei corsi. Non ha avuto una revisione tra pari e non è una pubblicazione universitaria. Per favore non usatelo per progetti o investimenti."
+  "L'ho fatto da solo, fuori dai miei corsi. Non ha avuto una revisione tra pari e non è una pubblicazione universitaria. Per favore non usatelo per progetti o investimenti.",
+  "ਇਹ ਕੰਮ ਪੜ੍ਹਾਈ ਤੋਂ ਵੱਖ, ਆਪਣੇ ਆਪ ਕੀਤਾ ਆ। ਕਿਸੇ ਮਾਹਿਰ ਨੇ ਇਸ ਦੀ ਪਰਖ ਨਹੀਂ ਕੀਤੀ ਤੇ ਇਹ ਯੂਨੀਵਰਸਿਟੀ ਦਾ ਪ੍ਰਕਾਸ਼ਨ ਨਹੀਂ। ਇਸ ਲਈ ਇਸ ਦੇ ਸਹਾਰੇ ਕੋਈ ਕਾਰਖ਼ਾਨਾ ਨਾ ਬਣਾਓ ਤੇ ਪੈਸਾ ਨਾ ਲਾਓ।"
  ],
  "Input": [
   "Eingabe",
@@ -125,63 +151,78 @@
  ],
  "LinkedIn": [
   "=",
+  "=",
   "="
  ],
  "Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm": [
+  "=",
   "=",
   "="
  ],
  "No. The example needs # kW of solar for a # kW fuel cell. The panels also have to fill the tank for the night, and a lot of energy is lost on the way through hydrogen.": [
   "Nein. Das Beispiel braucht # kW Solar für eine Brennstoffzelle mit # kW. Die Module müssen auch den Tank für die Nacht füllen, und auf dem Weg über Wasserstoff geht viel Energie verloren.",
-  "No. L'esempio richiede # kW di solare per una cella a combustibile da # kW. I pannelli devono anche riempire il serbatoio per la notte, e nel passaggio attraverso l'idrogeno si perde molta energia."
+  "No. L'esempio richiede # kW di solare per una cella a combustibile da # kW. I pannelli devono anche riempire il serbatoio per la notte, e nel passaggio attraverso l'idrogeno si perde molta energia.",
+  "ਨਹੀਂ। ਮਿਸਾਲ ’ਚ # ਕਿਲੋਵਾਟ ਦੇ ਸੋਲਰ ਪੈਨਲ ਚਾਹੀਦੇ ਨੇ, ਭਾਵੇਂ ਰਾਤ ਦੀ ਬਿਜਲੀ ਵਾਲੀ ਮਸ਼ੀਨ # ਕਿਲੋਵਾਟ ਦੀ ਆ। ਪੈਨਲਾਂ ਨੇ ਰਾਤ ਲਈ ਟੈਂਕੀ ਵੀ ਭਰਨੀ ਆ, ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਤੇ ਵਰਤਣ ’ਚ ਬਹੁਤ ਬਿਜਲੀ ਖ਼ਰਾਬ ਹੁੰਦੀ ਆ।"
  ],
  "ORCID": [
+  "=",
   "=",
   "="
  ],
  "One made-up day repeats forever, and the model knows it in advance. Batteries, cloudy weeks, seasons, ageing and hydrogen compression are missing.": [
   "Ein erfundener Tag wiederholt sich endlos, und das Modell kennt ihn vorher. Batterien, trübe Wochen, Jahreszeiten, Alterung und Verdichtung des Wasserstoffs fehlen.",
-  "Un giorno inventato si ripete per sempre, e il modello lo conosce in anticipo. Mancano batterie, settimane nuvolose, stagioni, invecchiamento e compressione dell'idrogeno."
+  "Un giorno inventato si ripete per sempre, e il modello lo conosce in anticipo. Mancano batterie, settimane nuvolose, stagioni, invecchiamento e compressione dell'idrogeno.",
+  "ਇੱਕ ਮੰਨਿਆ ਹੋਇਆ ਦਿਨ ਵਾਰ-ਵਾਰ ਆਉਂਦਾ ਆ, ਤੇ ਕੰਪਿਊਟਰ ਨੂੰ ਉਹ ਪਹਿਲਾਂ ਹੀ ਪਤਾ ਆ। ਬੈਟਰੀਆਂ, ਬੱਦਲਾਂ ਵਾਲੇ ਹਫ਼ਤੇ, ਰੁੱਤਾਂ, ਮਸ਼ੀਨਾਂ ਦਾ ਪੁਰਾਣਾ ਹੋਣਾ ਤੇ ਗੈਸ ਦਾ ਦਬਾਅ ਵਧਾਉਣਾ ਇਸ ’ਚ ਨਹੀਂ।"
  ],
  "Parts of this page": [
   "Teile dieser Seite",
-  "Parti di questa pagina"
+  "Parti di questa pagina",
+  "ਇਸ ਸਫ਼ੇ ਦੇ ਹਿੱਸੇ"
  ],
  "Play again": [
   "Noch einmal",
-  "Ripeti"
+  "Ripeti",
+  "ਫਿਰ ਚਲਾਓ"
  ],
  "Prices": [
   "Preise",
-  "Prezzi"
+  "Prezzi",
+  "ਭਾਅ"
  ],
  "Programs": [
   "Programme",
-  "Programmi"
+  "Programmi",
+  "ਪ੍ਰੋਗਰਾਮ"
  ],
  "Rajat Kumar": [
   "=",
-  "="
+  "=",
+  "ਰਜੱਤ ਕੁਮਾਰ"
  ],
  "ResearchGate": [
+  "=",
   "=",
   "="
  ],
  "Solar power": [
   "Solarstrom",
-  "Energia solare"
+  "Energia solare",
+  "ਸੋਲਰ ਪੈਨਲ"
  ],
  "Solar power needed, kW": [
   "Nötige Solarleistung, kW",
-  "Potenza solare necessaria, kW"
+  "Potenza solare necessaria, kW",
+  "ਸੋਲਰ ਪੈਨਲ, kW"
  ],
  "Solar power used": [
   "Genutzter Solarstrom",
-  "Energia solare usata"
+  "Energia solare usata",
+  "ਵਰਤੀ ਸੂਰਜੀ ਬਿਜਲੀ"
  ],
  "Solar power, kW": [
   "Solarleistung, kW",
-  "Potenza solare, kW"
+  "Potenza solare, kW",
+  "ਸੋਲਰ ਪੈਨਲ, kW"
  ],
  "Source": [
   "Quelle",
@@ -189,7 +230,8 @@
  ],
  "Sources": [
   "Quellen",
-  "Fonti"
+  "Fonti",
+  "ਸਰੋਤ"
  ],
  "Sun": [
   "Sonne",
@@ -197,41 +239,51 @@
  ],
  "Tank": [
   "Tank",
-  "Serbatoio"
+  "Serbatoio",
+  "ਟੈਂਕੀ"
  ],
  "Text, figures and code: MIT licence.": [
   "Text, Bilder und Code: MIT-Lizenz.",
-  "Testo, figure e codice: licenza MIT."
+  "Testo, figure e codice: licenza MIT.",
+  "ਲਿਖਤ, ਤਸਵੀਰਾਂ ਤੇ ਕੋਡ: MIT ਲਾਇਸੈਂਸ।"
  ],
  "Thank you to the author. I took only the topic from this work. The model, the numbers and the text here are my own.": [
   "Danke an die Autorin oder den Autor. Ich habe aus dieser Arbeit nur das Thema übernommen. Modell, Zahlen und Text hier sind von mir.",
-  "Grazie all'autore o all'autrice. Da questo lavoro ho preso solo il tema. Il modello, i numeri e il testo qui sono miei."
+  "Grazie all'autore o all'autrice. Da questo lavoro ho preso solo il tema. Il modello, i numeri e il testo qui sono miei.",
+  "ਲੇਖਕ ਦਾ ਧੰਨਵਾਦ। ਇਸ ਕੰਮ ਤੋਂ ਸਿਰਫ਼ ਵਿਸ਼ਾ ਲਿਆ ਆ। ਹਿਸਾਬ, ਅੰਕੜੇ ਤੇ ਲਿਖਤ ਮੇਰੇ ਆਪਣੇ ਨੇ।"
  ],
  "The sun works for the day and for the night": [
   "Die Sonne arbeitet für den Tag und für die Nacht",
-  "Il sole lavora per il giorno e per la notte"
+  "Il sole lavora per il giorno e per la notte",
+  "ਸੂਰਜ ਦਿਨ ਲਈ ਵੀ ਕੰਮ ਕਰਦਾ ਆ ਤੇ ਰਾਤ ਲਈ ਵੀ"
  ],
  "The tank fills during the day and empties until the next morning. I assume every day is the same, so the tank has to end where it started.": [
   "Der Tank füllt sich am Tag und leert sich bis zum nächsten Morgen. Ich nehme an, dass jeder Tag gleich ist, also muss der Tank dort enden, wo er begonnen hat.",
-  "Il serbatoio si riempie di giorno e si svuota fino al mattino. Suppongo che ogni giorno sia uguale, quindi il serbatoio deve finire dove ha iniziato."
+  "Il serbatoio si riempie di giorno e si svuota fino al mattino. Suppongo che ogni giorno sia uguale, quindi il serbatoio deve finire dove ha iniziato.",
+  "ਟੈਂਕੀ ਦਿਨੇ ਭਰਦੀ ਆ ਤੇ ਅਗਲੀ ਸਵੇਰ ਤੱਕ ਖ਼ਾਲੀ ਹੁੰਦੀ ਆ। ਇੱਥੇ ਹਰ ਦਿਨ ਇੱਕੋ ਜਿਹਾ ਮੰਨਿਆ ਆ, ਇਸ ਲਈ ਟੈਂਕੀ ਅਖ਼ੀਰ ’ਚ ਓਨੀ ਹੀ ਭਰੀ ਹੋਵੇ ਜਿੰਨੀ ਸ਼ੁਰੂ ’ਚ ਸੀ।"
  ],
  "This surface shows all slider settings at once. You can drag it around. The orange point is your current setting.": [
   "Diese Fläche zeigt alle Einstellungen der Regler auf einmal. Zum Drehen ziehen. Der orange Punkt ist Ihre aktuelle Einstellung.",
-  "Questa superficie mostra tutte le posizioni dei cursori insieme. Potete ruotarla trascinandola. Il punto arancione è la vostra scelta attuale."
+  "Questa superficie mostra tutte le posizioni dei cursori insieme. Potete ruotarla trascinandola. Il punto arancione è la vostra scelta attuale.",
+  "ਇਹ ਤਸਵੀਰ ਦੋਵਾਂ ਬਟਨਾਂ ਦੇ ਸਾਰੇ ਨਤੀਜੇ ਦਿਖਾਉਂਦੀ ਆ। ਇਸ ਨੂੰ ਉਂਗਲ ਨਾਲ ਘੁਮਾ ਸਕਦੇ ਹੋ। ਸੰਤਰੀ ਬਿੰਦੂ ਤੁਹਾਡੀ ਚੋਣ ਆ।"
  ],
  "Try it": [
   "Testen",
-  "Provate"
+  "Provate",
+  "ਅਜ਼ਮਾਓ"
  ],
  "Try it yourself": [
   "Probieren Sie es aus",
-  "Provate voi"
+  "Provate voi",
+  "ਆਪ ਅਜ਼ਮਾਓ"
  ],
  "Turn once": [
   "Einmal drehen",
-  "Ruota una volta"
+  "Ruota una volta",
+  "ਇੱਕ ਵਾਰ ਘੁਮਾਓ"
  ],
  "University of North Florida, #": [
+  "=",
   "=",
   "="
  ],
@@ -241,25 +293,31 @@
  ],
  "What the model leaves out": [
   "Was im Modell fehlt",
-  "Che cosa manca nel modello"
+  "Che cosa manca nel modello",
+  "ਇਸ ਹਿਸਾਬ ’ਚ ਕੀ ਨਹੀਂ ਆ"
  ],
  "Whose work inspired this": [
   "Welche Arbeit mich angeregt hat",
-  "Il lavoro che mi ha ispirato"
+  "Il lavoro che mi ha ispirato",
+  "ਇਹ ਵਿਚਾਰ ਕਿਸ ਦੇ ਕੰਮ ਤੋਂ ਆਇਆ"
  ],
  "With # kWh from each kilogram of hydrogen the grid needs # kW of solar. With # kWh it needs # kW.": [
   "Mit # kWh aus jedem Kilogramm Wasserstoff braucht das Netz # kW Solar. Mit # kWh sind es # kW.",
-  "Con # kWh da ogni chilogrammo di idrogeno la rete richiede # kW di solare. Con # kWh ne richiede # kW."
+  "Con # kWh da ogni chilogrammo di idrogeno la rete richiede # kW di solare. Con # kWh ne richiede # kW.",
+  "ਜੇ ਇੱਕ ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਤੋਂ # ਯੂਨਿਟ ਬਿਜਲੀ ਮਿਲੇ, ਤਾਂ # ਕਿਲੋਵਾਟ ਦੇ ਪੈਨਲ ਚਾਹੀਦੇ ਨੇ। ਜੇ # ਯੂਨਿਟ ਮਿਲਣ, ਤਾਂ # ਕਿਲੋਵਾਟ ਦੇ।"
  ],
  "With only solar panels, an island grid goes dark at night. One way out is to make hydrogen at noon and use it in a fuel cell after sunset. I let an optimizer look for the cheapest sizes.": [
   "Nur mit Solarmodulen wird es in einem Inselnetz nachts dunkel. Ein Ausweg: mittags Wasserstoff machen und ihn nach Sonnenuntergang in einer Brennstoffzelle nutzen. Ein Optimierer sucht die günstigsten Größen.",
-  "Con i soli pannelli solari, di notte una rete isolata resta al buio. Una soluzione è produrre idrogeno a mezzogiorno e usarlo in una cella a combustibile dopo il tramonto. Un ottimizzatore cerca le dimensioni più economiche."
+  "Con i soli pannelli solari, di notte una rete isolata resta al buio. Una soluzione è produrre idrogeno a mezzogiorno e usarlo in una cella a combustibile dopo il tramonto. Un ottimizzatore cerca le dimensioni più economiche.",
+  "ਸਿਰਫ਼ ਸੋਲਰ ਪੈਨਲ ਹੋਣ ਤਾਂ ਰਾਤ ਨੂੰ ਹਨੇਰਾ ਹੋ ਜਾਂਦਾ ਆ। ਇੱਕ ਹੱਲ ਇਹ ਆ ਕਿ ਦੁਪਹਿਰ ਨੂੰ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਈਏ ਤੇ ਰਾਤ ਨੂੰ ਉਸ ਤੋਂ ਬਿਜਲੀ ਲਈਏ। ਕੰਪਿਊਟਰ ਸਭ ਤੋਂ ਸਸਤਾ ਆਕਾਰ ਲੱਭਦਾ ਆ।"
  ],
  "kW": [
+  "=",
   "=",
   "="
  ],
  "kWh/kg": [
+  "=",
   "=",
   "="
  ],
