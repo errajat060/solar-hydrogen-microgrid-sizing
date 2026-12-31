@@ -4,6 +4,10 @@
 
 **Portfolio and contact:** [Energy modelling projects](https://github.com/errajat060/energy-modelling-projects) · [Website](https://errajat060.github.io/energy-modelling-projects/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
+<a href="https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/solar-hydrogen-microgrid-sizing.svg" width="560" alt="Moving drawing. The sun powers the house. Around noon there is too much power, so the electrolyzer fills the tank. At night a fuel cell turns the hydrogen back into power. Only 36 % of the electricity returns."></a>
+
+**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing)** · [Interactive hub with all 14 projects](https://errajat060.github.io/energy-modelling-projects/hub/)
+
 [![Tests](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml)
 [![Animated page](https://img.shields.io/badge/open-animated%20page-d9730d)](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/)
 [![Paper: PDF](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/paper.pdf)
