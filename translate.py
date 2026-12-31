@@ -9,10 +9,10 @@ from pathlib import Path
 
 SITE = "https://errajat060.github.io/"
 WORDS = {
-    "en": dict(name="English", nav="Language", listen="Listen", stop="Stop", voice="en-GB", note=""),
-    "de": dict(name="Deutsch", nav="Sprache", listen="Vorlesen", stop="Stopp", voice="de-DE",
+    "en": dict(name="English", nav="Language", listen="Listen", stop="Stop", source="Source", voice="en-GB", note=""),
+    "de": dict(name="Deutsch", nav="Sprache", listen="Vorlesen", stop="Stopp", source="Quelle", voice="de-DE",
                note="Deutsche Fassung, mit Hilfe von KI übersetzt. Im Zweifel gilt die englische Seite."),
-    "it": dict(name="Italiano", nav="Lingua", listen="Ascolta", stop="Ferma", voice="it-IT",
+    "it": dict(name="Italiano", nav="Lingua", listen="Ascolta", stop="Ferma", source="Fonte", voice="it-IT",
                note="Versione italiana, tradotta con l'aiuto dell'IA. In caso di dubbio vale la pagina inglese."),
 }
 NUMBER = re.compile(r"(?<![\w#])-?\d+(?:[.,]\d+)*")
@@ -20,6 +20,9 @@ STYLE = """<style>.lang{display:flex;flex-wrap:wrap;align-items:center;gap:4px;m
 # reads the page aloud with the voice of the device; nothing is sent to a server by this script
 SPEAK = """<script>(()=>{const b=document.getElementById('say'),s=window.speechSynthesis;if(!b||!s||!window.SpeechSynthesisUtterance)return;b.hidden=false;let on=0;const end=()=>{on=0;b.textContent=b.dataset.a;b.setAttribute('aria-pressed','false')};
 b.onclick=()=>{s.cancel();if(on)return end();on=1;b.textContent=b.dataset.b;b.setAttribute('aria-pressed','true');const L=[...document.querySelectorAll('main h1,main h2,main h3,main p,main summary')].filter(e=>!e.closest('nav')&&!(e.tagName==='P'&&e.querySelectorAll('a').length>2)).map(e=>e.textContent.trim()).filter(Boolean),v=s.getVoices().find(v=>v.lang.replace('_','-').startsWith(b.dataset.l.slice(0,2)));let k=0;(function next(){if(!on)return;if(k>=L.length)return end();const u=new SpeechSynthesisUtterance(L[k++]);u.lang=b.dataset.l;if(v)u.voice=v;u.onend=next;u.onerror=end;s.speak(u)})()};addEventListener('pagehide',()=>s.cancel())})()</script>"""
+
+# copied text takes its source with it; short selections stay as they are
+COPY = """<script>document.addEventListener('copy',e=>{const s=String(getSelection()).trim();if(s.length<40||!e.clipboardData)return;e.clipboardData.setData('text/plain',s+'\\n\\n@WORD: Rajat Kumar, "'+document.querySelector('h1').textContent.trim()+'", '+document.querySelector('link[rel=canonical]').href);e.preventDefault()})</script>"""
 
 
 def key(text):
@@ -116,7 +119,7 @@ def finish(page, code, repo):
         page = page.replace('src="plotly.min.js"', 'src="../plotly.min.js"')
         page = page.replace(f'href="{SITE}energy-modelling-projects/"', f'href="{SITE}energy-modelling-projects/{code}/"')
         page = page.replace("</main>", f'<p style="max-width:1160px;margin:14px auto;padding:0 {"20px" if wide else "0"}"><small>{w["note"]}</small></p></main>', 1)
-    for old, new in (("</head>", others + STYLE + "</head>"), ("<main>", "<main>" + nav), ("</body>", SPEAK + "</body>")):
+    for old, new in (("</head>", others + STYLE + "</head>"), ("<main>", "<main>" + nav), ("</body>", SPEAK + COPY.replace("@WORD", w["source"]) + "</body>")):
         if page.count(old) != 1:
             raise ValueError(f"expected {old} once")
         page = page.replace(old, new)
