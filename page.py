@@ -1,5 +1,6 @@
 """Turns a model into one animated reading page (docs/index.html). Standard library only."""
 import json
+import translate
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CSS = '''body{margin:0;font:18px/1.6 Arial,Helvetica,sans-serif;color:#1d2733;background:#fff}main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
@@ -74,4 +75,4 @@ def build(s):
 <p><a href="https://github.com/errajat060/{s["repo"]}">Code and references</a> · <a href="https://errajat060.github.io/energy-modelling-projects/">All projects and case studies</a> · <a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a> · <a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p><small>Text, figures and code: MIT licence.</small></section>
 </main><script>const S={data};
 {JS}</script></body></html>'''
-    (HERE/'docs').mkdir(exist_ok=True); (HERE/'docs/index.html').write_text(html, encoding='utf-8'); print('docs/index.html', round(len(html)/1e3), 'kB')
+    (HERE/'docs').mkdir(exist_ok=True); translate.write(html, s["repo"], HERE/'docs'); print('docs/index.html', round(len(html)/1e3), 'kB')

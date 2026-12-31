@@ -8,6 +8,8 @@
 
 **[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
 
+**Read this study on one page:** [English](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) · [Deutsch](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/de/) · [Italiano](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/it/). The page can also read itself aloud.
+
 **A new small model on this topic:** [How large should the hydrogen buffer of a methanol plant be?](https://errajat060.github.io/energy-modelling-projects/hub/#study-methanol) A first estimate with sliders, code and limits.
 
 **A real project on this topic:** [the planned Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/hub/#case-puglia). It belongs to other companies. My case study has the published facts, sources and one calculation.

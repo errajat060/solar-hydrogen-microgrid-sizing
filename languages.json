@@ -1,0 +1,278 @@
+{
+ "# and # and # per kW for solar, electrolyzer and fuel cell; # per kg for the tank": [
+  "# und # und # pro kW für Solar, Elektrolyseur und Brennstoffzelle; # pro kg für den Tank",
+  "# e # e # per kW per solare, elettrolizzatore e cella a combustibile; # per kg per il serbatoio"
+ ],
+ "# kW solar, # kW electrolyzer, # kg tank": [
+  "# kW Solar, # kW Elektrolyseur, Tank mit # kg",
+  "# kW solare, # kW elettrolizzatore, serbatoio da # kg"
+ ],
+ "# kWh per kg of hydrogen": [
+  "# kWh pro kg Wasserstoff",
+  "# kWh per kg di idrogeno"
+ ],
+ "# to # kW over # hours": [
+  "# bis # kW über # Stunden",
+  "da # a # kW in # ore"
+ ],
+ ", M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. I built this small model to learn the topic. The inputs are made up and I have not checked it against measurements.": [
+  ", Masterstudium Power Engineering, BTU Cottbus-Senftenberg. Ich habe dieses kleine Modell gebaut, um das Thema zu lernen. Die Eingaben sind erfunden und ich habe es nicht mit Messungen verglichen.",
+  ", studi magistrali in Power Engineering, BTU Cottbus-Senftenberg. Ho costruito questo piccolo modello per imparare l'argomento. I dati sono inventati e non l'ho confrontato con misure."
+ ],
+ "A better fuel cell saves solar panels": [
+  "Eine bessere Brennstoffzelle spart Solarmodule",
+  "Una cella a combustibile migliore fa risparmiare pannelli"
+ ],
+ "A tank of # kg carries the night": [
+  "Ein Tank mit # kg reicht für die Nacht",
+  "Un serbatoio da # kg copre la notte"
+ ],
+ "All projects and case studies": [
+  "Alle Projekte und Fallstudien",
+  "Tutti i progetti e casi di studio"
+ ],
+ "All results in #D": [
+  "Alle Ergebnisse in #D",
+  "Tutti i risultati in #D"
+ ],
+ "Around noon there is much more solar power than the grid needs, and the electrolyzer uses the rest. In the evening the fuel cell takes over.": [
+  "Gegen Mittag gibt es viel mehr Solarstrom, als das Netz braucht, und der Elektrolyseur nutzt den Rest. Am Abend übernimmt die Brennstoffzelle.",
+  "Intorno a mezzogiorno c'è molta più energia solare di quanta ne serva alla rete, e l'elettrolizzatore usa il resto. La sera subentra la cella a combustibile."
+ ],
+ "By": [
+  "Von",
+  "Di"
+ ],
+ "Change how well the electrolyzer and the fuel cell work. The optimizer finds new sizes for every combination.": [
+  "Ändern Sie, wie gut Elektrolyseur und Brennstoffzelle arbeiten. Der Optimierer findet für jede Kombination neue Größen.",
+  "Cambiate quanto bene lavorano l'elettrolizzatore e la cella a combustibile. L'ottimizzatore trova nuove dimensioni per ogni combinazione."
+ ],
+ "Charts": [
+  "Kurven",
+  "Grafici"
+ ],
+ "Code and references": [
+  "Code und Quellen",
+  "Codice e fonti"
+ ],
+ "Costs per day": [
+  "Kosten pro Tag",
+  "Costi al giorno"
+ ],
+ "Demand": [
+  "Bedarf",
+  "Domanda"
+ ],
+ "Dylan Jones": [
+  "=",
+  "="
+ ],
+ "Electricity from the fuel cell, kWh per kg": [
+  "Strom aus der Brennstoffzelle, kWh pro kg",
+  "Elettricità dalla cella a combustibile, kWh per kg"
+ ],
+ "Electrolyzer": [
+  "Elektrolyseur",
+  "Elettrolizzatore"
+ ],
+ "Electrolyzer needs": [
+  "Bedarf des Elektrolyseurs",
+  "Consumo dell'elettrolizzatore"
+ ],
+ "Electrolyzer, kWh per kg": [
+  "Elektrolyseur, kWh pro kg",
+  "Elettrolizzatore, kWh per kg"
+ ],
+ "Fuel cell": [
+  "Brennstoffzelle",
+  "Cella a combustibile"
+ ],
+ "Fuel cell gives": [
+  "Ertrag der Brennstoffzelle",
+  "Resa della cella a combustibile"
+ ],
+ "Good to know": [
+  "Hinweise",
+  "Note"
+ ],
+ "Guess first: the fuel cell only has to cover a few kilowatts at night. Is about the same solar power enough?": [
+  "Raten Sie zuerst: Die Brennstoffzelle muss nachts nur wenige Kilowatt liefern. Reicht etwa gleich viel Solarleistung?",
+  "Provate a indovinare: di notte la cella a combustibile deve coprire solo pochi kilowatt. Basta circa la stessa potenza solare?"
+ ],
+ "Hour of the day": [
+  "Stunde des Tages",
+  "Ora del giorno"
+ ],
+ "How big must a solar and hydrogen island grid be?": [
+  "Wie groß muss ein Inselnetz mit Solar und Wasserstoff sein?",
+  "Quanto deve essere grande una rete isolata con sole e idrogeno?"
+ ],
+ "Hydrogen in the tank, kg": [
+  "Wasserstoff im Tank, kg",
+  "Idrogeno nel serbatoio, kg"
+ ],
+ "I made this on my own, outside my courses. Nobody has peer reviewed it and it is not a university publication, so please do not use it for design or investment decisions.": [
+  "Ich habe das selbstständig gemacht, außerhalb meiner Kurse. Es ist nicht von Fachleuten begutachtet und keine Veröffentlichung der Universität. Bitte nutzen Sie es nicht für Planung oder Investitionen.",
+  "L'ho fatto da solo, fuori dai miei corsi. Non ha avuto una revisione tra pari e non è una pubblicazione universitaria. Per favore non usatelo per progetti o investimenti."
+ ],
+ "Input": [
+  "Eingabe",
+  "Dato"
+ ],
+ "Input values and where they come from": [
+  "Eingabewerte und ihre Quellen",
+  "Dati di ingresso e fonti"
+ ],
+ "LinkedIn": [
+  "=",
+  "="
+ ],
+ "Multi-objective optimization strategy for component sizing in solar-hydrogen microgrids using an advanced hybrid genetic algorithm": [
+  "=",
+  "="
+ ],
+ "No. The example needs # kW of solar for a # kW fuel cell. The panels also have to fill the tank for the night, and a lot of energy is lost on the way through hydrogen.": [
+  "Nein. Das Beispiel braucht # kW Solar für eine Brennstoffzelle mit # kW. Die Module müssen auch den Tank für die Nacht füllen, und auf dem Weg über Wasserstoff geht viel Energie verloren.",
+  "No. L'esempio richiede # kW di solare per una cella a combustibile da # kW. I pannelli devono anche riempire il serbatoio per la notte, e nel passaggio attraverso l'idrogeno si perde molta energia."
+ ],
+ "ORCID": [
+  "=",
+  "="
+ ],
+ "One made-up day repeats forever, and the model knows it in advance. Batteries, cloudy weeks, seasons, ageing and hydrogen compression are missing.": [
+  "Ein erfundener Tag wiederholt sich endlos, und das Modell kennt ihn vorher. Batterien, trübe Wochen, Jahreszeiten, Alterung und Verdichtung des Wasserstoffs fehlen.",
+  "Un giorno inventato si ripete per sempre, e il modello lo conosce in anticipo. Mancano batterie, settimane nuvolose, stagioni, invecchiamento e compressione dell'idrogeno."
+ ],
+ "Parts of this page": [
+  "Teile dieser Seite",
+  "Parti di questa pagina"
+ ],
+ "Play again": [
+  "Noch einmal",
+  "Ripeti"
+ ],
+ "Prices": [
+  "Preise",
+  "Prezzi"
+ ],
+ "Programs": [
+  "Programme",
+  "Programmi"
+ ],
+ "Rajat Kumar": [
+  "=",
+  "="
+ ],
+ "ResearchGate": [
+  "=",
+  "="
+ ],
+ "Solar power": [
+  "Solarstrom",
+  "Energia solare"
+ ],
+ "Solar power needed, kW": [
+  "Nötige Solarleistung, kW",
+  "Potenza solare necessaria, kW"
+ ],
+ "Solar power used": [
+  "Genutzter Solarstrom",
+  "Energia solare usata"
+ ],
+ "Solar power, kW": [
+  "Solarleistung, kW",
+  "Potenza solare, kW"
+ ],
+ "Source": [
+  "Quelle",
+  "Fonte"
+ ],
+ "Sources": [
+  "Quellen",
+  "Fonti"
+ ],
+ "Sun": [
+  "Sonne",
+  "Sole"
+ ],
+ "Tank": [
+  "Tank",
+  "Serbatoio"
+ ],
+ "Text, figures and code: MIT licence.": [
+  "Text, Bilder und Code: MIT-Lizenz.",
+  "Testo, figure e codice: licenza MIT."
+ ],
+ "Thank you to the author. I took only the topic from this work. The model, the numbers and the text here are my own.": [
+  "Danke an die Autorin oder den Autor. Ich habe aus dieser Arbeit nur das Thema übernommen. Modell, Zahlen und Text hier sind von mir.",
+  "Grazie all'autore o all'autrice. Da questo lavoro ho preso solo il tema. Il modello, i numeri e il testo qui sono miei."
+ ],
+ "The sun works for the day and for the night": [
+  "Die Sonne arbeitet für den Tag und für die Nacht",
+  "Il sole lavora per il giorno e per la notte"
+ ],
+ "The tank fills during the day and empties until the next morning. I assume every day is the same, so the tank has to end where it started.": [
+  "Der Tank füllt sich am Tag und leert sich bis zum nächsten Morgen. Ich nehme an, dass jeder Tag gleich ist, also muss der Tank dort enden, wo er begonnen hat.",
+  "Il serbatoio si riempie di giorno e si svuota fino al mattino. Suppongo che ogni giorno sia uguale, quindi il serbatoio deve finire dove ha iniziato."
+ ],
+ "This surface shows all slider settings at once. You can drag it around. The orange point is your current setting.": [
+  "Diese Fläche zeigt alle Einstellungen der Regler auf einmal. Zum Drehen ziehen. Der orange Punkt ist Ihre aktuelle Einstellung.",
+  "Questa superficie mostra tutte le posizioni dei cursori insieme. Potete ruotarla trascinandola. Il punto arancione è la vostra scelta attuale."
+ ],
+ "Try it": [
+  "Testen",
+  "Provate"
+ ],
+ "Try it yourself": [
+  "Probieren Sie es aus",
+  "Provate voi"
+ ],
+ "Turn once": [
+  "Einmal drehen",
+  "Ruota una volta"
+ ],
+ "University of North Florida, #": [
+  "=",
+  "="
+ ],
+ "Value": [
+  "Wert",
+  "Valore"
+ ],
+ "What the model leaves out": [
+  "Was im Modell fehlt",
+  "Che cosa manca nel modello"
+ ],
+ "Whose work inspired this": [
+  "Welche Arbeit mich angeregt hat",
+  "Il lavoro che mi ha ispirato"
+ ],
+ "With # kWh from each kilogram of hydrogen the grid needs # kW of solar. With # kWh it needs # kW.": [
+  "Mit # kWh aus jedem Kilogramm Wasserstoff braucht das Netz # kW Solar. Mit # kWh sind es # kW.",
+  "Con # kWh da ogni chilogrammo di idrogeno la rete richiede # kW di solare. Con # kWh ne richiede # kW."
+ ],
+ "With only solar panels, an island grid goes dark at night. One way out is to make hydrogen at noon and use it in a fuel cell after sunset. I let an optimizer look for the cheapest sizes.": [
+  "Nur mit Solarmodulen wird es in einem Inselnetz nachts dunkel. Ein Ausweg: mittags Wasserstoff machen und ihn nach Sonnenuntergang in einer Brennstoffzelle nutzen. Ein Optimierer sucht die günstigsten Größen.",
+  "Con i soli pannelli solari, di notte una rete isolata resta al buio. Una soluzione è produrre idrogeno a mezzogiorno e usarlo in una cella a combustibile dopo il tramonto. Un ottimizzatore cerca le dimensioni più economiche."
+ ],
+ "kW": [
+  "=",
+  "="
+ ],
+ "kWh/kg": [
+  "=",
+  "="
+ ],
+ "one clear day, up to # % of the solar capacity": [
+  "ein klarer Tag, bis zu # % der Solarleistung",
+  "un giorno sereno, fino al # % della potenza solare"
+ ],
+ "own assumption": [
+  "eigene Annahme",
+  "ipotesi propria"
+ ],
+ "own assumption, no real currency": [
+  "eigene Annahme, keine echte Währung",
+  "ipotesi propria, nessuna valuta reale"
+ ]
+}
