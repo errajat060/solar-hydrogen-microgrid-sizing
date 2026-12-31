@@ -13,7 +13,7 @@
 [![Paper: PDF](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/paper.pdf)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8115--8099-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-8115-8099)
-[![Portfolio](https://img.shields.io/badge/portfolio-14%20projects-1f5fa8)](https://github.com/errajat060/energy-modelling-projects)
+[![Portfolio](https://img.shields.io/badge/portfolio-14%20projects-1f5fa8)](https://errajat060.github.io/energy-modelling-projects/)
 
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](model.py)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](requirements.txt)
