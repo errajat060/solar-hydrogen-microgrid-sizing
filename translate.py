@@ -80,7 +80,7 @@ def version(page, words, code):
         def quoted(q):
             name = q[2] if q[2] in words else key(q[2])
             return q[1] + words[name][t.at].replace("'", "’") + q[1] if name in words and "#" not in name and words[name][t.at] != "=" else q[0]
-        code_text = re.sub(r"""(['"])((?:(?!\1)[^\\\n])+)\1""", quoted, code_text)
+        code_text = re.sub(r"""(['"])((?:(?!\1)[^\\\n])*)\1""", quoted, code_text)
         month = ("Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez", "gen feb mar apr mag giu lug ago set ott nov dic")[t.at].split()
         code_text = re.sub(r'"(\d\d) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"',
                            lambda d: f'"{d[1]} {month["Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(d[2])]}"', code_text)
