@@ -145,6 +145,11 @@ Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementat
 - [How much electricity does iron from hydrogen need?](https://github.com/errajat060/hydrogen-dri-steel-balance)
 - [Can the waste heat of an electrolyzer warm homes?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
 
+## Questions and thanks
+
+- **A question or a mistake?** [Open an issue](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/issues/new) or [write to me from my website](https://errajat060.github.io/energy-modelling-projects/#write).
+- **Was it useful?** A star helps other people find it. If you use a number, a figure or code, please cite it: GitHub shows "Cite this repository" on the right.
+
 ## Licence
 
 The original project code and documentation are licensed under the [MIT License](LICENSE), copyright 2026 Rajat Kumar. The linked source and separately installed third-party software retain their own rights and licenses.
