@@ -6,7 +6,11 @@
 
 <a href="https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/solar-hydrogen-microgrid-sizing.svg" width="560" alt="Moving drawing. The sun powers the house. Around noon there is too much power, so the electrolyzer fills the tank. At night a fuel cell turns the hydrogen back into power. Only 36 % of the electricity returns."></a>
 
-**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing)** · [Interactive hub with all 14 projects](https://errajat060.github.io/energy-modelling-projects/hub/)
+**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-solar-hydrogen-microgrid-sizing)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
+
+**A real project on this topic:** [the planned Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/hub/#case-puglia). It belongs to other companies. My case study has the published facts, sources and one calculation.
+
+**Solver check:** on 31 December 2026 I solved the GAMS model again with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT. The optimum was the same each time. [Check report](https://github.com/errajat060/energy-modelling-projects/blob/main/CHECKS.md)
 
 [![Tests](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/actions/workflows/tests.yml)
 [![Animated page](https://img.shields.io/badge/open-animated%20page-d9730d)](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/)

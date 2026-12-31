@@ -71,7 +71,7 @@ def build(s):
 <section><h2>Input values and where they come from</h2><div class="wide"><table><tr><th>Input</th><th>Value</th><th>Source</th></tr>{rows}</table></div></section>
 <section><h2>Whose work inspired this</h2><p>{s["thanks"]}</p>{refs}</section>
 <section><h2>What the model leaves out</h2><p>{s["limits"]}</p><p>I made this on my own, outside my courses. Nobody has peer reviewed it and it is not a university publication, so please do not use it for design or investment decisions.</p>
-<p><a href="https://github.com/errajat060/{s["repo"]}">Code and references</a> · <a href="https://errajat060.github.io/energy-modelling-projects/">All 14 projects</a> · <a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a> · <a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p><small>Text, figures and code: MIT licence.</small></section>
+<p><a href="https://github.com/errajat060/{s["repo"]}">Code and references</a> · <a href="https://errajat060.github.io/energy-modelling-projects/">All projects and case studies</a> · <a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a> · <a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p><small>Text, figures and code: MIT licence.</small></section>
 </main><script>const S={data};
 {JS}</script></body></html>'''
     (HERE/'docs').mkdir(exist_ok=True); (HERE/'docs/index.html').write_text(html, encoding='utf-8'); print('docs/index.html', round(len(html)/1e3), 'kB')
