@@ -84,7 +84,7 @@ python -m pytest -q
 
 ## GAMS comparison
 
-The separately written [GAMS model](gams/solar_hydrogen.gms) uses the same fixed 24-hour synthetic profiles, coefficients, and cyclic storage condition as `example.py`. On the tested Mac, run from the project root:
+The separately written [GAMS model](gams/solar_hydrogen.gms) uses the same fixed 24-hour synthetic profiles, coefficients, and cyclic storage condition as `example.py`. Run from the project root:
 
 ```sh
 /Library/Frameworks/GAMS.framework/Versions/55/Resources/gams gams/solar_hydrogen.gms lo=2 o=gams_result.lst --out=gams_result.csv
@@ -130,7 +130,12 @@ Project attribution: [Rajat Kumar (ORCID)](https://orcid.org/0009-0009-8115-8099
 
 ### Software contributions
 
+<details>
+<summary>Show the software and versions</summary>
+
 Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementation and HiGHS LP solves; pytest 9.0.3 ran the tests. GAMS 55.1.0 expressed the alternative model and CPLEX 22.2.0.1 solved it. GitHub Copilot assisted with code and documentation development. These acknowledgments describe software use, not third-party authorship of the project or a transfer of third-party rights.
+
+</details>
 
 ## Limits
 
