@@ -38,6 +38,13 @@ class LanguageTests(unittest.TestCase):
         self.assertLessEqual({u.replace("energy-modelling-projects/pa/", "energy-modelling-projects/") for u in urls}, set(links))
         self.assertIn('id="rd-play"', page)
 
+    def test_voice_can_be_stopped_and_page_can_be_cited(self):
+        for code, word in (("", "Stop"), ("de", "Stopp"), ("it", "Ferma"), ("pa", "ਬੰਦ ਕਰੋ")):
+            page = parts(code)[0]
+            self.assertIn(word + "</button>", page[page.index('id="rd-close"'):][:400])
+            self.assertEqual(page.count('name="citation_title"'), 1)
+            self.assertEqual(page.count("application/ld+json"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

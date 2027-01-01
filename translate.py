@@ -4,6 +4,7 @@ languages.json holds each English text with its translation. A # stands for a nu
 from the English page, so the languages can never show different results. The English page is the original.
 The Punjabi page is for readers who are not engineers: it leaves out the table of inputs and the list of programs.
 """
+import html
 import json
 import re
 from pathlib import Path
@@ -118,6 +119,21 @@ def version(page, words, code):
     return "".join(parts).replace('<html lang="en">', f'<html lang="{code}">'), t.missing
 
 
+def record(page, code, repo, here):
+    """What search engines and Google Scholar read. The date comes from CITATION.cff. No DOI is claimed, because none is registered."""
+    place = Path(__file__).resolve().parent
+    cff = next(p / "CITATION.cff" for p in (place, place.parent) if (p / "CITATION.cff").exists()).read_text(encoding="utf-8")
+    date = re.search(r"^date-released: *\"?([\d-]+)", cff, re.M)[1]
+    title, text, image = (html.unescape(re.search(p, page)[1]).strip() for p in (r"<h1[^>]*>([^<]*)", r'name="description" content="([^"]*)"', r'property="og:image" content="([^"]*)"'))
+    me = {"@type": "Person", "name": "Rajat Kumar", "url": SITE + "energy-modelling-projects/", "affiliation": {"@type": "CollegeOrUniversity", "name": "BTU Cottbus-Senftenberg"}, "sameAs": ["https://orcid.org/0009-0009-8115-8099", "https://github.com/errajat060"]}
+    code_url = "https://github.com/errajat060/" + repo
+    data = {"@context": "https://schema.org", "@type": "Report", "name": title, "headline": title[:110], "description": text, "url": here, "image": image, "inLanguage": code, "datePublished": date, "author": me,
+            "creativeWorkStatus": "Working paper, not peer reviewed", "isAccessibleForFree": True, "license": code_url + "/blob/HEAD/LICENSE", "isBasedOn": {"@type": "SoftwareSourceCode", "name": repo, "codeRepository": code_url}}
+    tags = {"title": title, "author": "Kumar, Rajat", "author_institution": "BTU Cottbus-Senftenberg", "author_orcid": "0009-0009-8115-8099", "publication_date": date.replace("-", "/"), "language": code, "fulltext_html_url": here}
+    return ('<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+            + "".join(f'<meta name="citation_{k}" content="{html.escape(v, quote=True)}">' for k, v in tags.items()))
+
+
 def finish(page, code, repo):
     """Adds the language links, the button that reads aloud and the addresses for search engines."""
     base, w = SITE + repo + "/", WORDS[code]
@@ -125,14 +141,14 @@ def finish(page, code, repo):
     link = lambda c: ("./" if c == code else ("" if code == "en" else "../") + ("" if c == "en" else c + "/"))
     nav = "".join(f'<a href="{link(c) or "./"}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == code else ""}>{q["name"]}</a>' for c, q in WORDS.items())
     wide = ' bar' if 'class="hero"' in page else ''
-    nav = f'<nav class="lang{wide}" aria-label="{w["nav"]}">{nav}<button type="button" class="rd-say" id="rd-say" hidden>{w["listen"]}</button></nav>'
+    nav = f'<nav class="lang{wide}" aria-label="{w["nav"]}">{nav}<button type="button" class="rd-say" id="rd-say" hidden><span>{w["listen"]}</span></button></nav>'
     others = "".join(f'<link rel="alternate" hreflang="{c}" href="{base}{"" if c == "en" else c + "/"}">' for c in WORDS) + f'<link rel="alternate" hreflang="x-default" href="{base}">'
     page = page.replace(f'rel="canonical" href="{base}"', f'rel="canonical" href="{here}"').replace(f'property="og:url" content="{base}"', f'property="og:url" content="{here}"')
     if code != "en":
         page = page.replace('src="plotly.min.js"', 'src="../plotly.min.js"')
         page = page.replace(f'href="{SITE}energy-modelling-projects/"', f'href="{SITE}energy-modelling-projects/{code}/"')
         page = page.replace("</main>", f'<p style="max-width:1160px;margin:14px auto;padding:0 {"20px" if wide else "0"}"><small>{w["note"]}</small></p></main>', 1)
-    for old, new in (("</head>", others + STYLE + (FONT if code == "pa" else "") + "</head>"), ("<main>", "<main>" + nav), ("</body>", READER[code] + COPY.replace("@WORD", w["source"]) + "</body>")):
+    for old, new in (("</head>", others + STYLE + (FONT if code == "pa" else "") + record(page, code, repo, here) + "</head>"), ("<main>", "<main>" + nav), ("</body>", READER[code] + COPY.replace("@WORD", w["source"]) + "</body>")):
         if page.count(old) != 1:
             raise ValueError(f"expected {old} once")
         page = page.replace(old, new)
