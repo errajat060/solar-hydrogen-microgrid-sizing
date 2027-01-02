@@ -150,6 +150,13 @@ Python 3.14.6, NumPy 2.4.6 and SciPy 1.18.0 were used for the Python implementat
 - [How much electricity does iron from hydrogen need?](https://github.com/errajat060/hydrogen-dri-steel-balance)
 - [Can the waste heat of an electrolyzer warm homes?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
 
+<!-- related -->
+## Related projects
+
+- [Hydrogen by pipeline or made on site?](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [All my projects](https://github.com/errajat060/energy-modelling-projects)
+<!-- /related -->
+
 ## Questions and thanks
 
 - **A question or a mistake?** [Open an issue](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/issues/new) or [write to me from my website](https://errajat060.github.io/energy-modelling-projects/#write).
